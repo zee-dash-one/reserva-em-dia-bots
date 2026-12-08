@@ -4,10 +4,10 @@
  "root": "reserva-em-dia-bots",
  "docs_dir": ".docs",
  "budgets": {"index_bytes": 4096, "doc_bytes": 12288, "section_bytes": 6144},
- "count": 2,
- "tokens_total": 1808,
+ "count": 3,
+ "tokens_total": 3905,
  "tags": {
-  "reserva-em-dia-bots": ["reserva-em-dia-bots", "reserva-em-dia-bots.brainstorming"]
+  "reserva-em-dia-bots": ["reserva-em-dia-bots", "reserva-em-dia-bots.brainstorming", "reserva-em-dia-bots.prd"]
  },
  "docs": [
   {
@@ -21,12 +21,12 @@
     "reserva-em-dia-bots"
    ],
    "parent": null,
-   "children": ["reserva-em-dia-bots.brainstorming"],
+   "children": ["reserva-em-dia-bots.brainstorming", "reserva-em-dia-bots.prd"],
    "updated": "2026-12-07",
-   "bytes": 523,
-   "tokens": 150,
+   "bytes": 658,
+   "tokens": 188,
    "sections": [
-    {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 69, "summary": "Mapa da documentação. Cada documento novo entra na tabela abaixo."}
+    {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 108, "summary": "Mapa da documentação. Cada documento novo entra na tabela abaixo."}
    ]
   },
   {
@@ -74,6 +74,37 @@
     {"anchor": "recomendação", "title": "Recomendação", "level": 3, "tokens": 76, "summary": "A. É a opção que já tem decisões, tarefas e critérios de aceite escritos, e a"},
     {"anchor": "riscos", "title": "Riscos", "level": 2, "tokens": 296, "summary": "Aprovação e credenciais: criar app, convidar bot e obter token dependem do"},
     {"anchor": "perguntas-abertas-para-o-hil", "title": "Perguntas abertas para o Hil", "level": 2, "tokens": 242, "summary": "O bot é só de gestão ou também deve atender membros em canal de ajuda?"}
+   ]
+  },
+  {
+   "id": "reserva-em-dia-bots.prd",
+   "path": ".docs/prd.md",
+   "title": "PRD: o que o MVP entrega",
+   "summary": "Requisitos do MVP dos bots do Discord: escopo, critérios de pronto, RF numerados, segurança e dados, arquitetura e decisões pendentes do Hil.",
+   "kind": "plan",
+   "status": "draft",
+   "tags": [
+    "reserva-em-dia-bots"
+   ],
+   "parent": "reserva-em-dia-bots",
+   "children": [],
+   "updated": "2026-12-07",
+   "bytes": 7206,
+   "tokens": 2059,
+   "sections": [
+    {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 96, "summary": "Bot privado de gestão para administradores do servidor do Reserva em Dia. Ele"},
+    {"anchor": "escopo-do-mvp", "title": "Escopo do MVP", "level": 2, "tokens": 260, "summary": "Entra:"},
+    {"anchor": "critérios-de-pronto", "title": "Critérios de pronto", "level": 2, "tokens": 234, "summary": "python3 -m pytest -q verde e python3 -m compileall -q bots sem erro."},
+    {"anchor": "requisitos-funcionais", "title": "Requisitos funcionais", "level": 2, "tokens": 742, "summary": "Numeração estável; cada RF vira teste na tarefa correspondente."},
+    {
+     "anchor": "requisitos-de-segurança-e-de-dados",
+     "title": "Requisitos de segurança e de dados",
+     "level": 2,
+     "tokens": 230,
+     "summary": "Fail-closed: allowlist vazia, credencial ausente ou canal não autorizado"
+    },
+    {"anchor": "arquitetura-proposta", "title": "Arquitetura proposta", "level": 2, "tokens": 93, "summary": "Python 3.11+, discord.py, SQLite embutido, OpenRouter por ambiente, módulos em"},
+    {"anchor": "decisões-que-dependem-do-hil", "title": "Decisões que dependem do Hil", "level": 2, "tokens": 261, "summary": "Bot só de gestão ou também atende membros em canal de ajuda?"}
    ]
   }
  ]

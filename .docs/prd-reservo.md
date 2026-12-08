@@ -22,7 +22,7 @@ pessoa com direito confirma no botão. Sem IA.
 | --- | --- | --- |
 | R-01 | `/avisar membro motivo` | Registra o aviso e envia mensagem direta ao membro (se ele aceitar DM). |
 | R-02 | `/silenciar membro duracao motivo` | Timeout de 10 min, 1 h, 1 dia ou 7 dias. |
-| R-03 | `/limpar canal quantidade membro?` | Lista até 50 mensagens recentes (autor, hora, link) e apaga as listadas. |
+| R-03 | `/limpar canal quantidade membro?` | Lista até 25 mensagens recentes, com menos de 14 dias (autor, hora, link), e apaga as listadas. Mensagens da moderação ficam de fora. |
 | R-04 | `/expulsar membro motivo` | Remove do servidor. |
 | R-05 | `/banir membro motivo` | Bane, sem apagar histórico por padrão. |
 | R-06 | `/desfazer id` | Retira timeout ou ban de uma ação registrada. |

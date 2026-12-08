@@ -5,7 +5,7 @@
  "docs_dir": ".docs",
  "budgets": {"index_bytes": 4096, "doc_bytes": 12288, "section_bytes": 6144},
  "count": 11,
- "tokens_total": 7507,
+ "tokens_total": 7525,
  "tags": {
   "reserva-em-dia-bots": [
    "reserva-em-dia-bots",
@@ -355,11 +355,11 @@
    "parent": "reserva-em-dia-bots",
    "children": [],
    "updated": "2026-12-08",
-   "bytes": 2820,
-   "tokens": 806,
+   "bytes": 2883,
+   "tokens": 824,
    "sections": [
     {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 50, "summary": "Bot de moderação para moderadores e administradores. Decisão do Hil: ele executa a ação, depois que uma"},
-    {"anchor": "comandos", "title": "Comandos", "level": 2, "tokens": 260, "summary": "RF Comando O que faz"},
+    {"anchor": "comandos", "title": "Comandos", "level": 2, "tokens": 278, "summary": "RF Comando O que faz"},
     {"anchor": "confirmação", "title": "Confirmação", "level": 2, "tokens": 128, "summary": "O comando cria um cartão no canal privado da moderação com Confirmar e Cancelar. Nada muda antes."},
     {"anchor": "travas", "title": "Travas", "level": 2, "tokens": 108, "summary": "Recusa agir sobre administradores, moderadores, bots, o próprio autor e quem está acima dele na hierarquia."},
     {"anchor": "aceite", "title": "Aceite", "level": 2, "tokens": 79, "summary": "Moderador não consegue confirmar expulsão ou ban."},

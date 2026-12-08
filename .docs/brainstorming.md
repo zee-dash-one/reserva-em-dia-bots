@@ -6,17 +6,30 @@ kind: plan
 tags: [reserva-em-dia-bots]
 parent: reserva-em-dia-bots
 status: draft
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Brainstorming: ideia, público e objetivos
 
 ## Contexto
 
-Documento anterior a qualquer código. Base: `.todo/README.md` e as tarefas
-`.todo/01`–`05`, que já registram decisões de 07/12/2026 (bot privado de gestão,
-Python + `discord.py`, SQLite, OpenRouter, intents mínimos). Nada disso foi
-implementado nem publicado.
+Resumo do projeto em 08/12/2026, quando o Hil definiu o escopo: o Reserva em Dia no
+Discord passa a ter **três bots**.
+
+| Bot | Para quem | Papel |
+| --- | --- | --- |
+| Gestão | Administradores | Produzir e organizar conteúdo: rascunhos, pauta e resumo de metadados. Propõe; o administrador decide. É o MVP que o restante deste documento descreve. |
+| Comunidade | Público do servidor | Interação dos membros com o projeto. Canais, comandos e limites ainda não definidos. |
+| MALICE (Hermes) | Hil e administração | Assistente pessoal já em operação no `z-server-01`; gerencia os conteúdos e as postagens novas do projeto. |
+
+O bot de gestão segue as decisões de 07/12/2026 (`.todo/README.md` e tarefas
+`.todo/01`–`05`): Python + `discord.py`, SQLite, OpenRouter, intents mínimos. Nada
+foi implementado nem publicado; ele é o único com escopo detalhado.
+
+As seções seguintes ainda falam só desse bot e valem para ele até a revisão do PRD;
+o escopo do bot de comunidade e da MALICE segue em aberto, sem suposição. Isso
+responde em parte à pergunta 1 de "Perguntas abertas": atender membros passa a ser
+papel de um bot próprio.
 
 ## Problema e para quem é
 

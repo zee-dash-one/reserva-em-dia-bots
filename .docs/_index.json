@@ -5,7 +5,7 @@
  "docs_dir": ".docs",
  "budgets": {"index_bytes": 4096, "doc_bytes": 12288, "section_bytes": 6144},
  "count": 7,
- "tokens_total": 6799,
+ "tokens_total": 7053,
  "tags": {
   "reserva-em-dia-bots": [
    "reserva-em-dia-bots",
@@ -80,11 +80,11 @@
    ],
    "parent": "reserva-em-dia-bots",
    "children": [],
-   "updated": "2026-12-07",
-   "bytes": 5800,
-   "tokens": 1658,
+   "updated": "2026-12-08",
+   "bytes": 6691,
+   "tokens": 1912,
    "sections": [
-    {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 81, "summary": "Documento anterior a qualquer código. Base: .todo/README.md e as tarefas"},
+    {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 335, "summary": "Resumo do projeto em 08/12/2026, quando o Hil definiu o escopo: o Reserva em Dia no"},
     {"anchor": "problema-e-para-quem-é", "title": "Problema e para quem é", "level": 2, "tokens": 152, "summary": "O servidor do Reserva em Dia depende de trabalho manual de administração:"},
     {"anchor": "objetivos", "title": "Objetivos", "level": 2, "tokens": 196, "summary": "Dar aos administradores um bot privado que ajude a produzir e organizar"},
     {"anchor": "não-objetivos", "title": "Não-objetivos", "level": 2, "tokens": 139, "summary": "Bot público, multi-servidor ou para membros comuns."},

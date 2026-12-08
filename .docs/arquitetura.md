@@ -41,8 +41,10 @@ A regra de negócio não importa o `discord.py`: é testada sem rede; os comando
 
 - Discord ligado na MALICE que já existe (container `malice-hermes`), com o token do app dela.
 - Lista de permitidos: só o ID do Hil.
-- Um plugin com duas partes: (1) exige aprovação para comando, código e gravação quando a conversa vem do Discord;
-  (2) ferramentas de criar e ajustar canal, categoria, cargo e permissões, que hoje ela não tem.
+- Plugin `malice/reserva_discord`, com duas partes: (1) em conversa do Discord, tudo que não é leitura reconhecida
+  nem criação no próprio servidor espera o botão de aprovar (inclusive ler arquivos e gravar memória); delegação e
+  agendamento são bloqueados; com aprovações desligadas, bloqueia; (2) ferramentas de canal, categoria, cargo,
+  permissões e publicação, que ela não tinha.
 - Reiniciar o container dela exige o "sim" do Hil na hora.
 
 ## Configuração e segredos

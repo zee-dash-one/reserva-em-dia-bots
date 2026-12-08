@@ -25,4 +25,5 @@ Mapa da documentação. Cada documento novo entra na tabela abaixo.
 | [decisoes.md](./decisoes.md) | Decisões do Hil e pendências. |
 | [regras.md](./regras.md) | Limites dos bots e do trabalho. |
 | [plano.md](./plano.md) | Tarefas e ordem. |
+| [deploy.md](./deploy.md) | Passo a passo para colocar no ar e roteiro de aceite. |
 | [brainstorming.md](./brainstorming.md) | Histórico da ideia original. |

@@ -1,0 +1,6 @@
+name: reserva_discord
+version: 1.0.0
+description: "Aprovação obrigatória em conversas do Discord e ferramentas de canal e cargo (Reserva em Dia)."
+author: "Reserva em Dia"
+provides_hooks:
+  - pre_tool_call

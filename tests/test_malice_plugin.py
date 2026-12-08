@@ -1,0 +1,150 @@
+import json
+
+import pytest
+
+from malice.reserva_discord import admin, gate, register
+
+HIL = "111"
+
+
+def ctx(platform="discord", user=HIL, bypass=False):
+    return gate.Context(platform=lambda: platform, user=lambda: user, bypass=lambda: bypass,
+                        allowed=lambda: {HIL})
+
+
+def decide(tool, args=None, **kw):
+    return gate.decide(tool, args or {}, ctx(**kw))
+
+
+@pytest.mark.parametrize("tool", ["terminal", "execute_code", "write_file", "patch", "process_manage", "read_file",
+                                  "search_files", "memory", "skill_manage", "browser_exec", "computer_use",
+                                  "send_message", "ferramenta_que_ainda_nao_existe", "discord_apagar_canal",
+                                  "discord_apagar_cargo", "discord_permissao_canal", "discord_publicar_para_todos"])
+def test_from_discord_everything_that_is_not_known_reading_or_creation_asks_hil(tool):
+    out = decide(tool, {"command": "ls /"})
+    assert out["action"] == "approve" and tool in out["message"]
+
+
+def test_the_message_shows_what_will_run_and_each_call_needs_its_own_yes():
+    first = decide("terminal", {"command": "ssh x 'rm -rf /srv'"})
+    second = decide("terminal", {"command": "ssh x 'rm -rf /srv'"})
+    assert "rm -rf /srv" in first["message"]
+    assert first["rule_key"] != second["rule_key"]          # "sempre permitir" não vale para a próxima
+
+
+@pytest.mark.parametrize("tool,args", [("web_search", {}), ("clarify", {}), ("discord_estrutura", {}),
+                                       ("discord_criar_canal", {}), ("discord_publicar", {}),
+                                       ("discord", {"action": "fetch_messages"}),
+                                       ("discord_admin", {"action": "list_roles"})])
+def test_reading_and_creating_on_discord_go_straight(tool, args):
+    assert decide(tool, args) is None
+
+
+@pytest.mark.parametrize("action", ["add_role", "remove_role", "delete_message", "", "novo_verbo"])
+def test_builtin_discord_actions_that_change_members_or_delete_ask(action):
+    assert decide("discord_admin", {"action": action})["action"] == "approve"
+
+
+def test_cockpit_and_telegram_are_not_affected():
+    for platform in ("", "telegram", "cli", "cron"):
+        assert decide("terminal", {"command": "ls"}, platform=platform) is None
+
+
+@pytest.mark.parametrize("tool", ["delegate_task", "cronjob_manage"])
+def test_work_that_would_escape_the_gate_is_blocked(tool):
+    assert decide(tool)["action"] == "block"
+
+
+def test_approvals_switched_off_block_instead_of_running():
+    assert decide("terminal", bypass=True)["action"] == "block"
+
+
+def test_another_user_can_do_nothing_and_unknown_platform_blocks():
+    assert decide("web_search", user="222")["action"] == "block"
+    broken = gate.Context(platform=lambda: 1 / 0, user=lambda: HIL, bypass=lambda: False, allowed=lambda: {HIL})
+    assert gate.decide("terminal", {}, broken)["action"] == "block"
+    nobody = gate.Context(platform=lambda: "discord", user=lambda: HIL, bypass=lambda: False, allowed=lambda: set())
+    assert gate.decide("web_search", {}, nobody)["action"] == "block"
+
+
+class Rest:
+    def __init__(self):
+        self.calls = []
+
+    def __call__(self, method, path, body=None):
+        self.calls.append((method, path, body))
+        if path.endswith("/roles") and method == "GET":
+            return [{"id": "1", "name": "@everyone", "position": 0}]
+        if path.endswith("/channels") and method == "GET":
+            return [{"id": "9", "name": "Geral", "type": 4, "position": 0},
+                    {"id": "8", "name": "ajuda", "type": 0, "parent_id": "9", "position": 1}]
+        return {"id": "777", "name": (body or {}).get("name", "")}
+
+
+def tools(platform="discord", user=HIL):
+    rest = Rest()
+    return admin.Tools(rest=rest, guild="5", context=ctx(platform=platform, user=user)), rest
+
+
+def test_structure_groups_channels_under_categories():
+    t, _ = tools()
+    out = t.estrutura({})
+    assert out["categorias"][0]["nome"] == "Geral" and out["categorias"][0]["canais"][0]["id"] == "8"
+
+
+def test_creating_is_restricted_by_default():
+    t, rest = tools()
+    t.criar_cargo({"nome": "Membro"})
+    assert rest.calls[-1] == ("POST", "/guilds/5/roles", {"name": "Membro", "permissions": "0", "mentionable": False})
+    t.criar_canal({"nome": "clube", "somente_cargo": "42"})
+    overwrites = rest.calls[-1][2]["permission_overwrites"]
+    assert overwrites[0] == {"id": "5", "type": 0, "deny": "1024"} and overwrites[1]["id"] == "42"
+
+
+def test_posting_never_pings_unless_it_is_the_gated_tool():
+    t, rest = tools()
+    t.publicar({"canal": "8", "texto": "@everyone oi"})
+    assert rest.calls[-1][2]["allowed_mentions"] == {"parse": []}
+    t.publicar_para_todos({"canal": "8", "texto": "@everyone oi"})
+    assert rest.calls[-1][2]["allowed_mentions"] == {"parse": ["everyone"]}
+
+
+def test_channel_permissions_never_include_administration():
+    t, rest = tools()
+    t.permissao_canal({"canal": "8", "cargo": "42", "permitir": ["ver", "enviar"], "negar": []})
+    assert rest.calls[-1] == ("PUT", "/channels/8/permissions/42", {"type": 0, "allow": str(1024 | 2048), "deny": "0"})
+    with pytest.raises(ValueError):
+        t.permissao_canal({"canal": "8", "cargo": "42", "permitir": ["administrador"]})
+
+
+@pytest.mark.parametrize("bad", ["8/../../x", "abc", "", None])
+def test_ids_from_the_model_are_checked_before_reaching_the_url(bad):
+    t, rest = tools()
+    with pytest.raises(ValueError):
+        t.apagar_canal({"canal": bad})
+    assert rest.calls == []
+
+
+def test_tools_do_nothing_outside_a_discord_conversation_with_hil():
+    for kw in ({"platform": ""}, {"user": "222"}):
+        t, rest = tools(**kw)
+        with pytest.raises(PermissionError):
+            t.criar_categoria({"nome": "x"})
+        assert rest.calls == []
+
+
+def test_register_adds_the_hook_and_tools_that_answer_in_json():
+    hooks, added = {}, {}
+    class Plugin:
+        def register_hook(self, name, fn):
+            hooks[name] = fn
+        def register_tool(self, **kw):
+            added[kw["name"]] = kw
+    register(Plugin())
+    assert set(hooks) == {"pre_tool_call"}
+    assert set(added) == {f"discord_{n}" for n in ("estrutura", "criar_categoria", "criar_canal", "criar_cargo",
+                          "ajustar_canal", "publicar", "publicar_para_todos", "permissao_canal", "apagar_canal",
+                          "apagar_cargo")}
+    assert all(set(v["schema"]) >= {"name", "description", "parameters"} for v in added.values())
+    answer = json.loads(added["discord_estrutura"]["handler"]({}))      # fora do Discord: erro, não exceção
+    assert "error" in answer

@@ -8,7 +8,7 @@ Três bots para o servidor do Reserva em Dia:
 
 ## Estado
 
-Documentação definida em 08/12/2026. Código em construção; nada publicado no servidor.
+Código pronto e testado sem rede em 08/12/2026. **Nada no ar ainda:** siga [`.docs/deploy.md`](./.docs/deploy.md).
 
 ## Documentação
 

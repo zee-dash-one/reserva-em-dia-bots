@@ -29,6 +29,10 @@ As tarefas moram no cockpit com estes códigos. Cada uma começa por teste e ter
 | 27 | MALICE: ferramentas de canal, categoria, cargo e permissões | 26 |
 | 28 | Implantação e teste no servidor real com o Hil | 25, 27 |
 
+## Estado
+
+Em 08/12/2026: tarefas 20 a 27 feitas e testadas sem rede. Falta a 28, com o Hil: ver [deploy.md](./deploy.md).
+
 ## Onde o Hil age
 
 Antes da 28: preencher os tokens, conferir o FAQ, convidar os bots com as permissões dos PRDs, posicionar os

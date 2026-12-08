@@ -1,0 +1,80 @@
+{
+ "format": "zk-index/1",
+ "generator": "zk 0.1.0",
+ "root": "reserva-em-dia-bots",
+ "docs_dir": ".docs",
+ "budgets": {"index_bytes": 4096, "doc_bytes": 12288, "section_bytes": 6144},
+ "count": 2,
+ "tokens_total": 1808,
+ "tags": {
+  "reserva-em-dia-bots": ["reserva-em-dia-bots", "reserva-em-dia-bots.brainstorming"]
+ },
+ "docs": [
+  {
+   "id": "reserva-em-dia-bots",
+   "path": ".docs/INDEX.md",
+   "title": "Reserva em Dia: bots do Discord: mapa da documentação",
+   "summary": "Mapa dos documentos do projeto Reserva em Dia: bots do Discord.",
+   "kind": "index",
+   "status": "stable",
+   "tags": [
+    "reserva-em-dia-bots"
+   ],
+   "parent": null,
+   "children": ["reserva-em-dia-bots.brainstorming"],
+   "updated": "2026-12-07",
+   "bytes": 523,
+   "tokens": 150,
+   "sections": [
+    {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 69, "summary": "Mapa da documentação. Cada documento novo entra na tabela abaixo."}
+   ]
+  },
+  {
+   "id": "reserva-em-dia-bots.brainstorming",
+   "path": ".docs/brainstorming.md",
+   "title": "Brainstorming: ideia, público e objetivos",
+   "summary": "Problema, público, objetivos, não-objetivos, alternativas e riscos dos bots do Discord do Reserva em Dia.",
+   "kind": "plan",
+   "status": "draft",
+   "tags": [
+    "reserva-em-dia-bots"
+   ],
+   "parent": "reserva-em-dia-bots",
+   "children": [],
+   "updated": "2026-12-07",
+   "bytes": 5800,
+   "tokens": 1658,
+   "sections": [
+    {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 81, "summary": "Documento anterior a qualquer código. Base: .todo/README.md e as tarefas"},
+    {"anchor": "problema-e-para-quem-é", "title": "Problema e para quem é", "level": 2, "tokens": 152, "summary": "O servidor do Reserva em Dia depende de trabalho manual de administração:"},
+    {"anchor": "objetivos", "title": "Objetivos", "level": 2, "tokens": 196, "summary": "Dar aos administradores um bot privado que ajude a produzir e organizar"},
+    {"anchor": "não-objetivos", "title": "Não-objetivos", "level": 2, "tokens": 139, "summary": "Bot público, multi-servidor ou para membros comuns."},
+    {"anchor": "formas-de-fazer", "title": "Formas de fazer", "level": 2, "tokens": 449, "summary": ""},
+    {
+     "anchor": "a-um-bot-privado-de-gestão-recomendada",
+     "title": "A. Um bot privado de gestão (recomendada)",
+     "level": 3,
+     "tokens": 145,
+     "summary": "Python 3.11+, discord.py, SQLite embutido, OpenRouter por variável de"
+    },
+    {
+     "anchor": "b-reaproveitar-um-bot-existente-do-ecossistema",
+     "title": "B. Reaproveitar um bot existente do ecossistema",
+     "level": 3,
+     "tokens": 115,
+     "summary": "Acoplar comandos a um bot já em produção em vez de criar outro processo."
+    },
+    {
+     "anchor": "c-sem-bot-scripts-e-webhooks",
+     "title": "C. Sem bot: scripts e webhooks",
+     "level": 3,
+     "tokens": 108,
+     "summary": "Comandos locais que geram texto e um webhook publica quando o admin manda."
+    },
+    {"anchor": "recomendação", "title": "Recomendação", "level": 3, "tokens": 76, "summary": "A. É a opção que já tem decisões, tarefas e critérios de aceite escritos, e a"},
+    {"anchor": "riscos", "title": "Riscos", "level": 2, "tokens": 296, "summary": "Aprovação e credenciais: criar app, convidar bot e obter token dependem do"},
+    {"anchor": "perguntas-abertas-para-o-hil", "title": "Perguntas abertas para o Hil", "level": 2, "tokens": 242, "summary": "O bot é só de gestão ou também deve atender membros em canal de ajuda?"}
+   ]
+  }
+ ]
+}

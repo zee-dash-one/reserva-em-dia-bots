@@ -30,7 +30,7 @@ if held and "Só o Hil" in held:
 outside = plugins.resolve_pre_tool_block("terminal", {"command": "true"})
 builtin = plugins.resolve_pre_tool_block("discord_admin", {"action": "delete_message"})
 if held and outside is None and builtin:
-    print("trava OK: comando do Discord espera aprovação; fora do Discord nada muda")
+    print("trava OK: comando do Discord espera aprovação; fora do Discord só mudar o Discord fica bloqueado")
     sys.exit(0)
 print("FALHA: a trava não está valendo. Não ligue o Discord.", file=sys.stderr)
 sys.exit(1)

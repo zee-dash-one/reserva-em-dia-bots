@@ -18,3 +18,4 @@ Mapa da documentação. Cada documento novo entra na tabela abaixo.
 | --- | --- |
 | [brainstorming.md](./brainstorming.md) | Ideia, público, objetivos, alternativas e riscos antes do código. |
 | [prd.md](./prd.md) | Requisitos do MVP: escopo, critérios de pronto, RF numerados, segurança, arquitetura e decisões pendentes. |
+| [plano.md](./plano.md) | Tarefas do MVP no cockpit: ordem, dependências e RFs cobertos. |

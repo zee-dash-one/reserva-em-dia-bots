@@ -4,10 +4,10 @@
  "root": "reserva-em-dia-bots",
  "docs_dir": ".docs",
  "budgets": {"index_bytes": 4096, "doc_bytes": 12288, "section_bytes": 6144},
- "count": 3,
- "tokens_total": 3905,
+ "count": 4,
+ "tokens_total": 4592,
  "tags": {
-  "reserva-em-dia-bots": ["reserva-em-dia-bots", "reserva-em-dia-bots.brainstorming", "reserva-em-dia-bots.prd"]
+  "reserva-em-dia-bots": ["reserva-em-dia-bots", "reserva-em-dia-bots.brainstorming", "reserva-em-dia-bots.plano", "reserva-em-dia-bots.prd"]
  },
  "docs": [
   {
@@ -21,12 +21,12 @@
     "reserva-em-dia-bots"
    ],
    "parent": null,
-   "children": ["reserva-em-dia-bots.brainstorming", "reserva-em-dia-bots.prd"],
+   "children": ["reserva-em-dia-bots.brainstorming", "reserva-em-dia-bots.prd", "reserva-em-dia-bots.plano"],
    "updated": "2026-12-07",
-   "bytes": 658,
-   "tokens": 188,
+   "bytes": 751,
+   "tokens": 215,
    "sections": [
-    {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 108, "summary": "Mapa da documentação. Cada documento novo entra na tabela abaixo."}
+    {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 134, "summary": "Mapa da documentação. Cada documento novo entra na tabela abaixo."}
    ]
   },
   {
@@ -74,6 +74,28 @@
     {"anchor": "recomendação", "title": "Recomendação", "level": 3, "tokens": 76, "summary": "A. É a opção que já tem decisões, tarefas e critérios de aceite escritos, e a"},
     {"anchor": "riscos", "title": "Riscos", "level": 2, "tokens": 296, "summary": "Aprovação e credenciais: criar app, convidar bot e obter token dependem do"},
     {"anchor": "perguntas-abertas-para-o-hil", "title": "Perguntas abertas para o Hil", "level": 2, "tokens": 242, "summary": "O bot é só de gestão ou também deve atender membros em canal de ajuda?"}
+   ]
+  },
+  {
+   "id": "reserva-em-dia-bots.plano",
+   "path": ".docs/plano.md",
+   "title": "Plano de tarefas do MVP",
+   "summary": "Lista única de tarefas do MVP no cockpit, convertida de `.todo/01`–`05`, com dependências e requisitos cobertos.",
+   "kind": "plan",
+   "status": "stable",
+   "tags": [
+    "reserva-em-dia-bots"
+   ],
+   "parent": "reserva-em-dia-bots",
+   "children": [],
+   "updated": "2026-12-07",
+   "bytes": 2310,
+   "tokens": 660,
+   "sections": [
+    {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 47, "summary": "O cockpit (http://127.0.0.1:9090) é a única lista de tarefas do projeto."},
+    {"anchor": "tarefas", "title": "Tarefas", "level": 2, "tokens": 280, "summary": "Cada tarefa cabe em uma execução curta (≈15 min), com objetivo, checklist e"},
+    {"anchor": "ordem-e-corte", "title": "Ordem e corte", "level": 2, "tokens": 113, "summary": "10 é a primeira tarefa de construção: estrutura e pytest verde antes de"},
+    {"anchor": "fora-do-plano", "title": "Fora do plano", "level": 2, "tokens": 128, "summary": "Deploy real, criação do app no Discord, convite do bot e qualquer publicação"}
    ]
   },
   {

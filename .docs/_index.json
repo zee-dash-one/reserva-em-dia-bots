@@ -5,7 +5,7 @@
  "docs_dir": ".docs",
  "budgets": {"index_bytes": 4096, "doc_bytes": 12288, "section_bytes": 6144},
  "count": 7,
- "tokens_total": 7051,
+ "tokens_total": 7809,
  "tags": {
   "reserva-em-dia-bots": [
    "reserva-em-dia-bots",
@@ -171,22 +171,38 @@
    "parent": "reserva-em-dia-bots",
    "children": [],
    "updated": "2026-12-07",
-   "bytes": 7206,
-   "tokens": 2059,
+   "bytes": 9858,
+   "tokens": 2817,
    "sections": [
-    {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 96, "summary": "Bot privado de gestão para administradores do servidor do Reserva em Dia. Ele"},
-    {"anchor": "escopo-do-mvp", "title": "Escopo do MVP", "level": 2, "tokens": 260, "summary": "Entra:"},
-    {"anchor": "critérios-de-pronto", "title": "Critérios de pronto", "level": 2, "tokens": 234, "summary": "python3 -m pytest -q verde e python3 -m compileall -q bots sem erro."},
-    {"anchor": "requisitos-funcionais", "title": "Requisitos funcionais", "level": 2, "tokens": 742, "summary": "Numeração estável; cada RF vira teste na tarefa correspondente."},
+    {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 208, "summary": "O projeto entrega três bots do Discord, cada um com função distinta:"},
+    {"anchor": "escopo-do-mvp", "title": "Escopo do MVP", "level": 2, "tokens": 347, "summary": "Entra:"},
+    {"anchor": "critérios-de-pronto", "title": "Critérios de pronto", "level": 2, "tokens": 230, "summary": "python3 -m pytest -q verde e python3 -m compileall -q bots sem erro."},
+    {"anchor": "requisitos-funcionais", "title": "Requisitos funcionais", "level": 2, "tokens": 1174, "summary": "Numeração estável; cada RF vira teste na tarefa correspondente."},
+    {"anchor": "comuns-aos-três-bots", "title": "Comuns aos três bots", "level": 3, "tokens": 471, "summary": "RF-01 Configuração. Ler .env/ambiente; converter ADMIN_USER_IDS,"},
+    {"anchor": "malice-gestão-privada", "title": "MALICE (gestão privada)", "level": 3, "tokens": 290, "summary": "RF-04 /ajuda. Lista comandos e regras de uso; determinístico, sem LLM."},
+    {
+     "anchor": "reservado-moderação-assistida",
+     "title": "RESERVADO (moderação assistida)",
+     "level": 3,
+     "tokens": 226,
+     "summary": "RF-14 /modlog <usuario> [dias]. Lista ações de moderação registradas em"
+    },
+    {"anchor": "prepo-assinantes", "title": "PREPO (assinantes)", "level": 3, "tokens": 162, "summary": "RF-19 /faq [termo]. Busca em base de conhecimento (SQLite/JSON) e"},
     {
      "anchor": "requisitos-de-segurança-e-de-dados",
      "title": "Requisitos de segurança e de dados",
      "level": 2,
-     "tokens": 230,
+     "tokens": 253,
      "summary": "Fail-closed: allowlist vazia, credencial ausente ou canal não autorizado"
     },
-    {"anchor": "arquitetura-proposta", "title": "Arquitetura proposta", "level": 2, "tokens": 93, "summary": "Python 3.11+, discord.py, SQLite embutido, OpenRouter por ambiente, módulos em"},
-    {"anchor": "decisões-que-dependem-do-hil", "title": "Decisões que dependem do Hil", "level": 2, "tokens": 261, "summary": "Bot só de gestão ou também atende membros em canal de ajuda?"}
+    {"anchor": "arquitetura-proposta", "title": "Arquitetura proposta", "level": 2, "tokens": 111, "summary": "Python 3.11+, discord.py, SQLite embutido, OpenRouter por ambiente."},
+    {
+     "anchor": "decisões-que-dependem-do-hil",
+     "title": "Decisões que dependem do Hil",
+     "level": 2,
+     "tokens": 352,
+     "summary": "Bot só de gestão ou também atende membros em canal de ajuda? (PREPO cobre isso)"
+    }
    ]
   },
   {

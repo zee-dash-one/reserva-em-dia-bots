@@ -84,6 +84,16 @@ ligar nada. Depois de atualizar a imagem da MALICE, rode `sudo deploy/malice.sh 
 `--desligar` até corrigir, porque sem a trava o Discord ficaria sem confirmação. Ative a verificação em duas
 etapas na sua conta do Discord.
 
+Depois do reinício, confira se o Discord conectou:
+
+```bash
+docker exec malice-hermes /opt/hermes/.venv/bin/hermes gateway status
+docker logs --since 5m malice-hermes 2>&1 | grep -i discord
+```
+
+Pelo Discord ela pede aprovação também para ler arquivo e gravar memória: é proposital. Pelo cockpit ou pelo
+terminal ela passa a **não** poder mudar o Discord com as ferramentas próprias.
+
 ## Roteiro de aceite
 
 | Bot | Teste | Esperado |
@@ -96,3 +106,4 @@ etapas na sua conta do Discord.
 | MALICE | pedir "quais canais existem?" | responde sem pedir aprovação |
 | MALICE | pedir um comando no servidor | botão de aprovar; negar impede |
 | MALICE | outra conta fala com ela | silêncio |
+| MALICE | mensagem direta sua | responde |

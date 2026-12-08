@@ -1,5 +1,6 @@
 """Trava da MALICE: numa conversa vinda do Discord, só passa direto o que é leitura reconhecida ou criação no
-próprio servidor. O resto espera o botão de aprovar do Hil. Outras origens (cockpit, Telegram) não mudam."""
+próprio servidor. O resto espera o botão de aprovar do Hil. De outras origens (cockpit, terminal) só se impede
+mudar o Discord; o resto não muda."""
 
 from __future__ import annotations
 
@@ -20,6 +21,12 @@ DIRECT_ACTIONS = {
 # o que rodaria depois, fora desta conversa, e por isso fora da trava
 NEVER = frozenset({"delegate_task", "cronjob_manage", "a2a_call", "a2a_orchestrate"})
 PREVIEW = 600
+# as ferramentas de Discord que já vêm no Hermes passam a funcionar em qualquer sessão quando o token existe
+BUILTIN_READS = {
+    "discord": frozenset({"fetch_messages", "search_members"}),
+    "discord_admin": frozenset({"list_guilds", "server_info", "list_channels", "channel_info", "list_roles",
+                                "member_info", "list_pins"}),
+}
 
 
 @dataclass(frozen=True)
@@ -57,6 +64,8 @@ def decide(tool: str, args: dict, context: Context) -> Optional[dict]:
     """None = segue; {"action": "approve"|"block"} no formato do hook `pre_tool_call` do Hermes."""
     try:
         if context.platform() != "discord":
+            if tool in BUILTIN_READS and args.get("action") not in BUILTIN_READS[tool]:
+                return _block("Mudanças no Discord só por uma conversa do Hil no próprio Discord.")
             return None
         if context.user() not in context.allowed():
             return _block("Só o Hil usa a MALICE no Discord.")

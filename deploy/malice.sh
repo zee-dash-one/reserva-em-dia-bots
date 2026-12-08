@@ -13,7 +13,7 @@ here="$(cd "$(dirname "$0")" && pwd)"
 hermes=/opt/hermes/.venv/bin/hermes
 inside() { docker exec -i -u hermes -w /opt/hermes -e HERMES_HOME="$home" -e PYTHONPATH=/opt/hermes "$box" "$@"; }
 
-conferir() { inside env RESERVA_CHECK_USER=1 /opt/hermes/.venv/bin/python - < "$here/malice_conferir.py"; }
+conferir() { inside /opt/hermes/.venv/bin/python - < "$here/malice_conferir.py"; }
 sem_discord() { inside sh -c 'f="$HERMES_HOME/.env"; [ -f "$f" ] || exit 0; grep -v "^DISCORD_" "$f" > "$f.novo" || true; chmod 600 "$f.novo"; mv "$f.novo" "$f"'; }
 
 case "${1:-}" in
@@ -40,9 +40,11 @@ conferir
 sem_discord
 {
   printf 'DISCORD_BOT_TOKEN=%s\nDISCORD_GUILD_ID=%s\nDISCORD_ALLOWED_USERS=%s\n' "$token" "$guild" "$user"
-  [ -z "$channel" ] || printf 'DISCORD_HOME_CHANNEL=%s\nDISCORD_ALLOWED_CHANNELS=%s\n' "$channel" "$channel"
+  # no canal dela, responde sem precisar de @menção; mensagem direta continua valendo
+  [ -z "$channel" ] || printf 'DISCORD_HOME_CHANNEL=%s\nDISCORD_ALLOWED_CHANNELS=%s\nDISCORD_FREE_RESPONSE_CHANNELS=%s\n' "$channel" "$channel" "$channel"
 } | inside sh -c 'umask 077; cat >> "$HERMES_HOME/.env"'
 echo "Configuração gravada."
+conferir
 
 if [ "${1:-}" = "--reiniciar" ]; then docker restart "$box" >/dev/null; echo "MALICE reiniciada."; else
   echo "Para valer: docker restart $box"; fi

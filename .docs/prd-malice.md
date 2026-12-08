@@ -13,8 +13,8 @@ updated: 2026-12-08
 
 ## Contexto
 
-A MALICE já roda no `z-server-01` (Hermes) e conversa com o Hil por outros canais. Aqui ela ganha o Discord, com a
-mesma memória e as mesmas ferramentas. Decisão do Hil: ela ajuda a **entender o canal, gerenciar e criar coisas**.
+A MALICE já roda no `z-server-01` (Hermes, container `malice-hermes`). Aqui ela ganha o Discord, com a mesma
+memória e as mesmas ferramentas. Decisão do Hil: ela ajuda a **entender o canal, gerenciar e criar coisas**.
 
 ## Quem usa
 
@@ -39,8 +39,8 @@ Duas faixas, decisão do Hil:
 2. **z-server-01:** em conversa vinda do Discord, **toda** execução de comando, de código ou gravação de arquivo
    espera o botão de aprovar do Hil. Sem resposta no prazo, não executa.
 
-A regra vale pela origem da conversa (Discord), não pela frase pedida, e não altera os outros usos dela
-(cockpit, Telegram).
+A regra vale pela origem da conversa (Discord), não pela frase pedida. Nos outros usos dela (cockpit, terminal)
+nada muda, exceto que mudanças no Discord ficam bloqueadas fora de uma conversa no próprio Discord.
 
 ## Aceite
 

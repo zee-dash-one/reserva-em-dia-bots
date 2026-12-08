@@ -148,3 +148,16 @@ def test_register_adds_the_hook_and_tools_that_answer_in_json():
     assert all(set(v["schema"]) >= {"name", "description", "parameters"} for v in added.values())
     answer = json.loads(added["discord_estrutura"]["handler"]({}))      # fora do Discord: erro, não exceção
     assert "error" in answer
+
+
+@pytest.mark.parametrize("platform", ["", "cli", "telegram", "cron"])
+@pytest.mark.parametrize("tool,action", [("discord_admin", "add_role"), ("discord_admin", "remove_role"),
+                                         ("discord_admin", "delete_message"), ("discord_admin", "pin_message"),
+                                         ("discord", "create_thread"), ("discord_admin", "")])
+def test_outside_discord_the_builtin_tools_cannot_change_the_server(platform, tool, action):
+    assert decide(tool, {"action": action}, platform=platform)["action"] == "block"
+
+
+@pytest.mark.parametrize("tool,action", [("discord_admin", "list_roles"), ("discord", "fetch_messages")])
+def test_outside_discord_reading_still_works(tool, action):
+    assert decide(tool, {"action": action}, platform="") is None

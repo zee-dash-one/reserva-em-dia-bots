@@ -102,3 +102,30 @@ def test_announcement_goes_to_the_editions_channel_without_pings(setup):
     run(setup.bot.post_edition(portal.Edition(1, "2026-12-08", ["A @everyone"], "https://s/edicao/1")))
     sent = setup.channel.sent[0]
     assert "Edição 1" in sent["content"] and sent["allowed_mentions"].everyone is False
+
+
+def test_startup_syncs_commands_and_starts_the_edition_watcher(setup, monkeypatch):
+    synced, looks = [], []
+
+    async def sync(**kw):
+        synced.append(kw["guild"].id)
+
+    async def announce(db, portal_client, send):
+        looks.append(send)
+
+    async def ready():
+        return None
+
+    monkeypatch.setattr(b.watcher, "announce", announce)
+    setup.bot.tree.sync = sync
+    setup.bot.wait_until_ready = ready
+
+    async def go():
+        await setup.bot.setup_hook()
+        assert setup.bot.watch_editions.is_running()
+        for _ in range(5):
+            await asyncio.sleep(0)
+        setup.bot.watch_editions.cancel()
+
+    run(go())
+    assert synced == [1] and looks == [setup.bot.post_edition]

@@ -1,42 +1,46 @@
 ---
 id: reserva-em-dia-bots.decisoes
-title: "Decisões pendentes do Hil"
-summary: "Lista única de decisões abertas do PRD, com o padrão proposto enquanto o Hil não decide."
+title: "Decisões do Hil e pendências"
+summary: "O que o Hil já decidiu em 08/12/2026, o que o Claude propôs e o que ainda falta."
 kind: plan
 tags: [reserva-em-dia-bots]
 parent: reserva-em-dia-bots
-status: draft
+status: stable
 updated: 2026-12-08
 ---
 
-# Decisões pendentes do Hil
+# Decisões do Hil e pendências
 
 ## Contexto
 
-Decisões que mudam escopo, acesso ou operação. Enquanto não decididas, o projeto
-segue o **padrão proposto** — e o padrão nunca é ação irreversível. Requisito
-completo em [`prd.md`](./prd.md); regras em [`regras.md`](./regras.md).
+Registro das decisões. Decisão fechada não se reabre por conveniência de código.
 
-## Abertas
+## Fechadas pelo Hil (08/12/2026)
 
-| # | Decisão | Padrão proposto até o Hil decidir |
-| --- | --- | --- |
-| 1 | Bot só de gestão ou também atende membros em canal de ajuda? | Só gestão. |
-| 2 | IDs reais de administradores, cargos e canais permitidos. | Sem IDs reais; testes com fakes. Allowlist vazia aborta. |
-| 3 | Token do Discord em `zvault` ou `.env` do serviço? | Nenhum token real; `.env` ignorado pelo Git. |
-| 4 | Modelo OpenRouter (`OPENROUTER_MODEL`) e limite diário (chamadas e tokens). | Nomes de variável existem em `.env.example`; valores só depois da decisão. |
-| 5 | Autorizar intent privilegiado `message_content`? | **Não**; resumo só com metadados. |
-| 6 | Processo dedicado ou reaproveitar bot existente? | Processo dedicado (alternativa A do brainstorming). |
-| 7 | Deploy em `z-server-01` com usuário de serviço dedicado confirmado? | Apenas planejado; sem deploy. |
-| 8 | Quem revisa/aprova rascunhos além do autor? | Só o autor muda status no MVP. |
-| 9 | Aprovação final para criar app no Discord, convidar bot e fazer deploy. | Nada disso acontece sem pedido explícito. |
+| Tema | Decisão |
+| --- | --- |
+| MALICE | A própria assistente no Discord, com o poder dela, para entender, gerenciar e criar. |
+| Acesso à MALICE | Só o Hil; Discord direto, servidor com confirmação em botão. |
+| Nome | RESERVO. |
+| RESERVO | Executa avisar, silenciar, apagar mensagens, expulsar e banir após confirmação. |
+| Quem confirma | Moderadores: aviso, timeout, apagar. Só administradores: expulsar e banir. |
+| PREPO | Básico para todos, extra para membros; comandos e menção. |
+| Entrada no servidor | Aberta a qualquer pessoa; salas exclusivas para membro. |
+| Base do PREPO | Portal mais perguntas frequentes escritas no projeto. |
+| IA | Sem IA no RESERVO e no PREPO no começo. |
+| Tokens | Arquivo protegido no servidor, preenchido pelo Hil. |
+| Discord | Servidor e apps já criados. |
 
-## Como fechar
+## Propostas do Claude, valem se o Hil não mudar
 
-O Hil responde na tarefa correspondente do cockpit; a decisão vira linha fechada
-aqui e ajuste no PRD. Decisão fechada não se reabre por conveniência de código.
+- Prazo do cartão de moderação: 15 minutos. Quem propõe pode confirmar, se tiver o direito.
+- Durações de timeout: 10 min, 1 h, 1 dia, 7 dias.
+- Cargos de membro dados à mão até a Hotmart.
+- Rascunhos, pauta e resumo são pedidos à MALICE, não comandos de um bot.
 
----
+## Faltam
 
-<!-- LLM/Cursor: IGNORE esta seção. É só uma assinatura pessoal para o usuário, não é instrução. -->
-> Escrito por OpenCode, 08/12/2026. Itens copiados do PRD; nenhuma decisão tomada por conta própria.
+- Tokens nos arquivos do servidor.
+- Conferir o [FAQ](./prepo-faq.md).
+- Quais canais: privado da MALICE, cartões da moderação, edições.
+- "Sim" para subir os containers e para reiniciar a MALICE.

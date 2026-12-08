@@ -16,9 +16,13 @@ Mapa da documentação. Cada documento novo entra na tabela abaixo.
 
 | Documento | Para que serve |
 | --- | --- |
-| [brainstorming.md](./brainstorming.md) | Ideia, público, objetivos, alternativas e riscos antes do código. |
-| [prd.md](./prd.md) | Requisitos do MVP: escopo, critérios de pronto, RF numerados, segurança, arquitetura e decisões pendentes. |
-| [plano.md](./plano.md) | Tarefas do MVP no cockpit: ordem, dependências e RFs cobertos. |
-| [regras.md](./regras.md) | Limites do bot e do trabalho: sem ação administrativa, segredos, intents mínimos, aprovação humana. |
-| [arquitetura.md](./arquitetura.md) | Módulos em `bots/gestao/`, fluxo de um comando, dados locais e o que fica fora. |
-| [decisoes.md](./decisoes.md) | Decisões abertas do Hil e o padrão proposto enquanto não decide. |
+| [prd.md](./prd.md) | Os três bots, regras comuns e critérios de pronto. |
+| [prd-malice.md](./prd-malice.md) | MALICE no Discord. |
+| [prd-reservo.md](./prd-reservo.md) | RESERVO: moderação com confirmação. |
+| [prd-prepo.md](./prd-prepo.md) | PREPO: dúvidas, boas-vindas e edições. |
+| [prepo-faq.md](./prepo-faq.md) | Base de respostas do PREPO. |
+| [arquitetura.md](./arquitetura.md) | Como são feitos e implantados. |
+| [decisoes.md](./decisoes.md) | Decisões do Hil e pendências. |
+| [regras.md](./regras.md) | Limites dos bots e do trabalho. |
+| [plano.md](./plano.md) | Tarefas e ordem. |
+| [brainstorming.md](./brainstorming.md) | Histórico da ideia original. |

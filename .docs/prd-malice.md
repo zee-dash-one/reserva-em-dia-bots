@@ -1,0 +1,50 @@
+---
+id: reserva-em-dia-bots.malice
+title: "PRD da MALICE no Discord"
+summary: "A própria MALICE (Hermes) no Discord: só o Hil, o que faz no servidor, confirmação antes de comandar o z-server-01."
+kind: plan
+tags: [reserva-em-dia-bots]
+parent: reserva-em-dia-bots
+status: draft
+updated: 2026-12-08
+---
+
+# PRD da MALICE no Discord
+
+## Contexto
+
+A MALICE já roda no `z-server-01` (Hermes) e conversa com o Hil por outros canais. Aqui ela ganha o Discord, com a
+mesma memória e as mesmas ferramentas. Decisão do Hil: ela ajuda a **entender o canal, gerenciar e criar coisas**.
+
+## Quem usa
+
+- Só o ID de usuário do Hil, em DM ou num canal privado definido na configuração.
+- Qualquer outra pessoa, e qualquer outro bot, é ignorado. Sem resposta pública.
+
+## O que faz
+
+| RF | Requisito |
+| --- | --- |
+| M-01 | Explica o servidor: canais, categorias, cargos, permissões e quem tem o quê. |
+| M-02 | Cria e ajusta categoria, canal, cargo e permissões, e publica e fixa mensagens, quando o Hil pede. |
+| M-03 | Apagar canal ou cargo, ou publicar para todos com menção geral, pede confirmação em botão. |
+| M-04 | Ajuda a escrever regras, boas-vindas, anúncios, pauta e publicações do Reserva em Dia. |
+| M-05 | Registra tarefas no cockpit quando o Hil pede para construir algo. |
+
+## Confirmação para o servidor
+
+Duas faixas, decisão do Hil:
+
+1. **Discord:** age direto (fora o que M-03 cita).
+2. **z-server-01:** em conversa vinda do Discord, **toda** execução de comando, de código ou gravação de arquivo
+   espera o botão de aprovar do Hil. Sem resposta no prazo, não executa.
+
+A regra vale pela origem da conversa (Discord), não pela frase pedida, e não altera os outros usos dela
+(cockpit, Telegram).
+
+## Aceite
+
+- Mensagem de outra conta não recebe resposta nem executa nada.
+- Pedido que rode qualquer comando no servidor mostra o botão; negar impede a execução.
+- Criar um canal de teste e apagá-lo (com confirmação) funciona.
+- A tarefa pedida aparece no cockpit.

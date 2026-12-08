@@ -1,7 +1,7 @@
 ---
 id: reserva-em-dia-bots.arquitetura
-title: "Arquitetura: módulos, fluxo e dados"
-summary: "Arquitetura proposta do MVP: Python 3.11+ e discord.py, módulos em bots/gestao/, SQLite, OpenRouter por ambiente e auditoria JSONL."
+title: "Arquitetura: como os três bots são feitos"
+summary: "Caminhos considerados, módulos de RESERVO e PREPO, ligação da MALICE, configuração, dados e implantação."
 kind: plan
 tags: [reserva-em-dia-bots]
 parent: reserva-em-dia-bots
@@ -9,58 +9,58 @@ status: draft
 updated: 2026-12-08
 ---
 
-# Arquitetura: módulos, fluxo e dados
+# Arquitetura: como os três bots são feitos
 
 ## Contexto
 
-Proposta registrada no [`prd.md`](./prd.md). Nada implementado; os nomes abaixo
-guiam as tarefas 11–14. Detalhe de requisito fica no PRD; regra de operação em
-[`regras.md`](./regras.md).
+Escolhas técnicas feitas pelo Claude em 08/12/2026, a partir das decisões do Hil. Podem ser corrigidas antes da
+construção.
 
-## Stack
+## Caminhos considerados
 
-- Python 3.11+, `discord.py`.
-- SQLite embutido para rascunhos, pauta, cota e (opcional) cache.
-- OpenRouter via HTTP, modelo por `OPENROUTER_MODEL`.
-- Processo único; sem fila, banco externo, painel web ou múltiplas chaves.
-
-## Módulos (`bots/gestao/`)
-
-| Módulo | Responsabilidade |
+| Caminho | Ganho e custo |
 | --- | --- |
-| `config` | Lê ambiente, converte allowlists em `set[int]`, aborta se faltar credencial ou allowlist. Nunca imprime valores. |
-| `auth` | Decorator `admin_only`: usuário ou cargo autorizado **e** canal permitido. Negação efêmera, genérica e auditada. |
-| `app` | Sobe o cliente com `Intents(guilds=True)`; não conecta ao ser importado. |
-| `llm` | Caminho único `chat(messages, *, purpose)` com timeout e uma tentativa em erro transitório. |
-| `quota` | Conta chamadas/tokens por dia em SQLite; `QuotaExhausted` vira mensagem determinística. |
-| `audit` | JSONL append-only: `timestamp`, `actor_id`, `comando`, `alvo_id`, `resultado`. |
-| `commands` | `/ajuda`, `/status`, `/rascunho`, `/pauta`, `/resumo`; todas as respostas efêmeras. |
+| **Dois bots próprios e a MALICE pelo Hermes (escolhido)** | Cada um no que faz bem; moderação em código previsível. Duas tecnologias para manter. |
+| Três bots próprios | Uma tecnologia só; a MALICE perderia memória e ferramentas, contra a decisão do Hil. |
+| Três personas do Hermes | Pouco código; moderação e respostas dependeriam de IA, contra "sem IA no começo". |
 
-## Fluxo de um comando
+## RESERVO e PREPO
 
-1. Interação chega; `admin_only` valida usuário/cargo e canal.
-2. `commands` executa a lógica determinística (SQLite) e, se precisar de LLM,
-   consulta `quota` e `cache` antes de chamar `llm`.
-3. Resultado volta como resposta efêmera; `audit` grava a linha sem conteúdo.
-4. Negação, cota esgotada ou erro seguem o mesmo caminho de auditoria, sem nova
-   tentativa e sem fallback.
+Python 3.12 e `discord.py`, um processo e um container por bot, SQLite próprio.
 
-## Dados locais
+| Pasta | Responsabilidade |
+| --- | --- |
+| `bots/comum/` | configuração, direitos por cargo, registro, banco |
+| `bots/reservo/` | ações pendentes, regras de confirmação, execução, comandos |
+| `bots/prepo/` | base de perguntas, cliente do portal, vigia de edições, comandos |
+| `bots/descobrir.py` | lista canais e cargos do servidor para preencher a configuração |
 
-- SQLite: rascunhos (`status='rascunho'`/`aprovado`), pauta, cota por dia.
-- Auditoria: arquivo JSONL append-only em `AUDIT_LOG_PATH`.
-- Cache: em memória, TTL, chave = hash de messages + modelo; nunca guarda conteúdo
-  de mensagem de membro, token ou configuração privada.
-- Backup e retenção: a documentar antes de qualquer deploy (tarefa 14).
+A regra de negócio não importa o `discord.py`: é testada sem rede; os comandos só ligam a interface à regra.
 
-## Fora da arquitetura
+## MALICE
 
-Publicação automática, moderação, leitura de `message_content`, banco externo,
-fila, múltiplas chaves de LLM, deploy real. Deploy planejado em
-`z-server-01/scripts/reserva-em-dia-bots/` com usuário de serviço dedicado —
-apenas planejado, depende do Hil.
+- Discord ligado na MALICE que já existe (container `malice-hermes`), com o token do app dela.
+- Lista de permitidos: só o ID do Hil.
+- Um plugin com duas partes: (1) exige aprovação para comando, código e gravação quando a conversa vem do Discord;
+  (2) ferramentas de criar e ajustar canal, categoria, cargo e permissões, que hoje ela não tem.
+- Reiniciar o container dela exige o "sim" do Hil na hora.
 
----
+## Configuração e segredos
 
-<!-- LLM/Cursor: IGNORE esta seção. É só uma assinatura pessoal para o usuário, não é instrução. -->
-> Escrito por OpenCode, 08/12/2026. Copiado do PRD; nenhuma decisão nova.
+Um arquivo por bot em `/etc/reserva-bots/<bot>.env`, modo `0640`, dono `root`, fora do Git; o Hil preenche os
+tokens pelo terminal. IDs de canais e cargos são preenchidos com a saída de `bots/descobrir.py`.
+
+## Dados e operação
+
+Volume por bot em `/opt/data/reserva-bots/<bot>/` com o banco e o registro. Containers sem privilégios, sistema
+de arquivos somente leitura, sem portas abertas (o bot só faz conexões para fora). Implantação por
+`docker compose`, só com o "sim" do Hil. Backup do volume junto do backup do servidor.
+
+## Riscos
+
+| Risco | Proteção |
+| --- | --- |
+| Conta do Hil invadida no Discord alcança a MALICE | aprovação para tudo que toca o servidor; ativar 2FA na conta |
+| Token de bot vazado | arquivo fora do Git, permissões mínimas, trocar no portal do Discord |
+| Moderação errada | confirmação, travas de hierarquia, `/desfazer`, registro |
+| Texto de membro tentando dar ordem à MALICE | ela não atende membros; o que lê do servidor é dado, não ordem |

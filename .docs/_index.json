@@ -4,17 +4,21 @@
  "root": "reserva-em-dia-bots",
  "docs_dir": ".docs",
  "budgets": {"index_bytes": 4096, "doc_bytes": 12288, "section_bytes": 6144},
- "count": 7,
- "tokens_total": 7809,
+ "count": 11,
+ "tokens_total": 7507,
  "tags": {
   "reserva-em-dia-bots": [
    "reserva-em-dia-bots",
    "reserva-em-dia-bots.arquitetura",
    "reserva-em-dia-bots.brainstorming",
    "reserva-em-dia-bots.decisoes",
+   "reserva-em-dia-bots.faq",
+   "reserva-em-dia-bots.malice",
    "reserva-em-dia-bots.plano",
    "reserva-em-dia-bots.prd",
-   "reserva-em-dia-bots.regras"
+   "reserva-em-dia-bots.prepo",
+   "reserva-em-dia-bots.regras",
+   "reserva-em-dia-bots.reservo"
   ]
  },
  "docs": [
@@ -30,25 +34,29 @@
    ],
    "parent": null,
    "children": [
-    "reserva-em-dia-bots.brainstorming",
     "reserva-em-dia-bots.prd",
-    "reserva-em-dia-bots.plano",
-    "reserva-em-dia-bots.regras",
+    "reserva-em-dia-bots.malice",
+    "reserva-em-dia-bots.reservo",
+    "reserva-em-dia-bots.prepo",
+    "reserva-em-dia-bots.faq",
     "reserva-em-dia-bots.arquitetura",
-    "reserva-em-dia-bots.decisoes"
+    "reserva-em-dia-bots.decisoes",
+    "reserva-em-dia-bots.regras",
+    "reserva-em-dia-bots.plano",
+    "reserva-em-dia-bots.brainstorming"
    ],
    "updated": "2026-12-08",
-   "bytes": 1112,
-   "tokens": 318,
+   "bytes": 1095,
+   "tokens": 313,
    "sections": [
-    {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 237, "summary": "Mapa da documentação. Cada documento novo entra na tabela abaixo."}
+    {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 232, "summary": "Mapa da documentação. Cada documento novo entra na tabela abaixo."}
    ]
   },
   {
    "id": "reserva-em-dia-bots.arquitetura",
    "path": ".docs/arquitetura.md",
-   "title": "Arquitetura: módulos, fluxo e dados",
-   "summary": "Arquitetura proposta do MVP: Python 3.11+ e discord.py, módulos em bots/gestao/, SQLite, OpenRouter por ambiente e auditoria JSONL.",
+   "title": "Arquitetura: como os três bots são feitos",
+   "summary": "Caminhos considerados, módulos de RESERVO e PREPO, ligação da MALICE, configuração, dados e implantação.",
    "kind": "plan",
    "status": "draft",
    "tags": [
@@ -57,15 +65,28 @@
    "parent": "reserva-em-dia-bots",
    "children": [],
    "updated": "2026-12-08",
-   "bytes": 2909,
-   "tokens": 832,
+   "bytes": 3027,
+   "tokens": 865,
    "sections": [
-    {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 59, "summary": "Proposta registrada no prd.md. Nada implementado; os nomes abaixo"},
-    {"anchor": "stack", "title": "Stack", "level": 2, "tokens": 68, "summary": "Python 3.11+, discord.py."},
-    {"anchor": "módulos-botsgestao", "title": "Módulos (`bots/gestao/`)", "level": 2, "tokens": 236, "summary": "Módulo Responsabilidade"},
-    {"anchor": "fluxo-de-um-comando", "title": "Fluxo de um comando", "level": 2, "tokens": 119, "summary": "Interação chega; admin_only valida usuário/cargo e canal."},
-    {"anchor": "dados-locais", "title": "Dados locais", "level": 2, "tokens": 106, "summary": "SQLite: rascunhos (status='rascunho'/aprovado), pauta, cota por dia."},
-    {"anchor": "fora-da-arquitetura", "title": "Fora da arquitetura", "level": 2, "tokens": 137, "summary": "Publicação automática, moderação, leitura de message_content, banco externo,"}
+    {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 41, "summary": "Escolhas técnicas feitas pelo Claude em 08/12/2026, a partir das decisões do Hil. Podem ser corrigidas antes da"},
+    {"anchor": "caminhos-considerados", "title": "Caminhos considerados", "level": 2, "tokens": 131, "summary": "Caminho Ganho e custo"},
+    {"anchor": "reservo-e-prepo", "title": "RESERVO e PREPO", "level": 2, "tokens": 172, "summary": "Python 3.12 e discord.py, um processo e um container por bot, SQLite próprio."},
+    {"anchor": "malice", "title": "MALICE", "level": 2, "tokens": 122, "summary": "Discord ligado na MALICE que já existe (container malice-hermes), com o token do app dela."},
+    {
+     "anchor": "configuração-e-segredos",
+     "title": "Configuração e segredos",
+     "level": 2,
+     "tokens": 69,
+     "summary": "Um arquivo por bot em /etc/reserva-bots/<bot>.env, modo 0640, dono root, fora do Git; o Hil preenche os"
+    },
+    {
+     "anchor": "dados-e-operação",
+     "title": "Dados e operação",
+     "level": 2,
+     "tokens": 94,
+     "summary": "Volume por bot em /opt/data/reserva-bots/<bot>/ com o banco e o registro. Containers sem privilégios, sistema"
+    },
+    {"anchor": "riscos", "title": "Riscos", "level": 2, "tokens": 134, "summary": "Risco Proteção"}
    ]
   },
   {
@@ -74,17 +95,23 @@
    "title": "Brainstorming: ideia, público e objetivos",
    "summary": "Problema, público, objetivos, não-objetivos, alternativas e riscos dos bots do Discord do Reserva em Dia.",
    "kind": "plan",
-   "status": "draft",
+   "status": "deprecated",
    "tags": [
     "reserva-em-dia-bots"
    ],
    "parent": "reserva-em-dia-bots",
    "children": [],
    "updated": "2026-12-08",
-   "bytes": 6684,
-   "tokens": 1910,
+   "bytes": 5766,
+   "tokens": 1648,
    "sections": [
-    {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 334, "summary": "Resumo do projeto em 08/12/2026, quando o Hil definiu o escopo: o Reserva em Dia no"},
+    {
+     "anchor": "contexto",
+     "title": "Contexto",
+     "level": 2,
+     "tokens": 70,
+     "summary": "Registro da ideia original (07/12/2026), que previa um único bot de gestão. Em 08/12/2026 o Hil definiu três bots;"
+    },
     {"anchor": "problema-e-para-quem-é", "title": "Problema e para quem é", "level": 2, "tokens": 152, "summary": "O servidor do Reserva em Dia depende de trabalho manual de administração:"},
     {"anchor": "objetivos", "title": "Objetivos", "level": 2, "tokens": 196, "summary": "Dar aos administradores um bot privado que ajude a produzir e organizar"},
     {"anchor": "não-objetivos", "title": "Não-objetivos", "level": 2, "tokens": 139, "summary": "Bot público, multi-servidor ou para membros comuns."},
@@ -118,8 +145,36 @@
   {
    "id": "reserva-em-dia-bots.decisoes",
    "path": ".docs/decisoes.md",
-   "title": "Decisões pendentes do Hil",
-   "summary": "Lista única de decisões abertas do PRD, com o padrão proposto enquanto o Hil não decide.",
+   "title": "Decisões do Hil e pendências",
+   "summary": "O que o Hil já decidiu em 08/12/2026, o que o Claude propôs e o que ainda falta.",
+   "kind": "plan",
+   "status": "stable",
+   "tags": [
+    "reserva-em-dia-bots"
+   ],
+   "parent": "reserva-em-dia-bots",
+   "children": [],
+   "updated": "2026-12-08",
+   "bytes": 1809,
+   "tokens": 517,
+   "sections": [
+    {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 29, "summary": "Registro das decisões. Decisão fechada não se reabre por conveniência de código."},
+    {"anchor": "fechadas-pelo-hil-08122026", "title": "Fechadas pelo Hil (08/12/2026)", "level": 2, "tokens": 245, "summary": "Tema Decisão"},
+    {
+     "anchor": "propostas-do-claude-valem-se-o-hil-não-mudar",
+     "title": "Propostas do Claude, valem se o Hil não mudar",
+     "level": 2,
+     "tokens": 94,
+     "summary": "Prazo do cartão de moderação: 15 minutos. Quem propõe pode confirmar, se tiver o direito."
+    },
+    {"anchor": "faltam", "title": "Faltam", "level": 2, "tokens": 61, "summary": "Tokens nos arquivos do servidor."}
+   ]
+  },
+  {
+   "id": "reserva-em-dia-bots.faq",
+   "path": ".docs/prepo-faq.md",
+   "title": "Perguntas frequentes do PREPO",
+   "summary": "Base de respostas do PREPO. Cada seção de segundo nível é um assunto; o bot lê este arquivo.",
    "kind": "plan",
    "status": "draft",
    "tags": [
@@ -128,41 +183,22 @@
    "parent": "reserva-em-dia-bots",
    "children": [],
    "updated": "2026-12-08",
-   "bytes": 2073,
-   "tokens": 593,
+   "bytes": 1710,
+   "tokens": 489,
    "sections": [
-    {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 74, "summary": "Decisões que mudam escopo, acesso ou operação. Enquanto não decididas, o projeto"},
-    {"anchor": "abertas", "title": "Abertas", "level": 2, "tokens": 315, "summary": "# Decisão Padrão proposto até o Hil decidir"},
-    {"anchor": "como-fechar", "title": "Como fechar", "level": 2, "tokens": 115, "summary": "O Hil responde na tarefa correspondente do cockpit; a decisão vira linha fechada"}
+    {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 55, "summary": "Cada seção abaixo vira um assunto do /faq. A primeira linha Palavras: ajuda a busca. Rascunho tirado do PRD"},
+    {"anchor": "o-que-é-o-reserva-em-dia", "title": "O que é o Reserva em Dia", "level": 2, "tokens": 63, "summary": "Palavras: o que é, projeto, portal, sobre"},
+    {"anchor": "isto-é-um-canal-de-alerta", "title": "Isto é um canal de alerta", "level": 2, "tokens": 79, "summary": "Palavras: alerta, emergência, defesa civil, enchente, risco"},
+    {"anchor": "quanto-custa", "title": "Quanto custa", "level": 2, "tokens": 71, "summary": "Palavras: preço, valor, plano, assinatura, essencial, completo, ebook"},
+    {"anchor": "quem-é-membro", "title": "Quem é membro", "level": 2, "tokens": 71, "summary": "Palavras: membro, ebook dá acesso, discord, acesso"},
+    {"anchor": "por-onde-começo", "title": "Por onde começo", "level": 2, "tokens": 61, "summary": "Palavras: começar, calculadora, quiz, preparada, primeiro passo"}
    ]
   },
   {
-   "id": "reserva-em-dia-bots.plano",
-   "path": ".docs/plano.md",
-   "title": "Plano de tarefas do MVP",
-   "summary": "Lista única de tarefas do MVP no cockpit, convertida de `.todo/01`–`05`, com dependências e requisitos cobertos.",
-   "kind": "plan",
-   "status": "stable",
-   "tags": [
-    "reserva-em-dia-bots"
-   ],
-   "parent": "reserva-em-dia-bots",
-   "children": [],
-   "updated": "2026-12-07",
-   "bytes": 2310,
-   "tokens": 660,
-   "sections": [
-    {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 47, "summary": "O cockpit (http://127.0.0.1:9090) é a única lista de tarefas do projeto."},
-    {"anchor": "tarefas", "title": "Tarefas", "level": 2, "tokens": 280, "summary": "Cada tarefa cabe em uma execução curta (≈15 min), com objetivo, checklist e"},
-    {"anchor": "ordem-e-corte", "title": "Ordem e corte", "level": 2, "tokens": 113, "summary": "10 é a primeira tarefa de construção: estrutura e pytest verde antes de"},
-    {"anchor": "fora-do-plano", "title": "Fora do plano", "level": 2, "tokens": 128, "summary": "Deploy real, criação do app no Discord, convite do bot e qualquer publicação"}
-   ]
-  },
-  {
-   "id": "reserva-em-dia-bots.prd",
-   "path": ".docs/prd.md",
-   "title": "PRD: o que o MVP entrega",
-   "summary": "Requisitos do MVP dos bots do Discord: escopo, critérios de pronto, RF numerados, segurança e dados, arquitetura e decisões pendentes do Hil.",
+   "id": "reserva-em-dia-bots.malice",
+   "path": ".docs/prd-malice.md",
+   "title": "PRD da MALICE no Discord",
+   "summary": "A própria MALICE (Hermes) no Discord: só o Hil, o que faz no servidor, confirmação antes de comandar o z-server-01.",
    "kind": "plan",
    "status": "draft",
    "tags": [
@@ -170,46 +206,125 @@
    ],
    "parent": "reserva-em-dia-bots",
    "children": [],
-   "updated": "2026-12-07",
-   "bytes": 9858,
-   "tokens": 2817,
+   "updated": "2026-12-08",
+   "bytes": 2010,
+   "tokens": 575,
    "sections": [
-    {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 208, "summary": "O projeto entrega três bots do Discord, cada um com função distinta:"},
-    {"anchor": "escopo-do-mvp", "title": "Escopo do MVP", "level": 2, "tokens": 347, "summary": "Entra:"},
-    {"anchor": "critérios-de-pronto", "title": "Critérios de pronto", "level": 2, "tokens": 230, "summary": "python3 -m pytest -q verde e python3 -m compileall -q bots sem erro."},
-    {"anchor": "requisitos-funcionais", "title": "Requisitos funcionais", "level": 2, "tokens": 1174, "summary": "Numeração estável; cada RF vira teste na tarefa correspondente."},
-    {"anchor": "comuns-aos-três-bots", "title": "Comuns aos três bots", "level": 3, "tokens": 471, "summary": "RF-01 Configuração. Ler .env/ambiente; converter ADMIN_USER_IDS,"},
-    {"anchor": "malice-gestão-privada", "title": "MALICE (gestão privada)", "level": 3, "tokens": 290, "summary": "RF-04 /ajuda. Lista comandos e regras de uso; determinístico, sem LLM."},
     {
-     "anchor": "reservado-moderação-assistida",
-     "title": "RESERVADO (moderação assistida)",
-     "level": 3,
-     "tokens": 226,
-     "summary": "RF-14 /modlog <usuario> [dias]. Lista ações de moderação registradas em"
-    },
-    {"anchor": "prepo-assinantes", "title": "PREPO (assinantes)", "level": 3, "tokens": 162, "summary": "RF-19 /faq [termo]. Busca em base de conhecimento (SQLite/JSON) e"},
-    {
-     "anchor": "requisitos-de-segurança-e-de-dados",
-     "title": "Requisitos de segurança e de dados",
+     "anchor": "contexto",
+     "title": "Contexto",
      "level": 2,
-     "tokens": 253,
-     "summary": "Fail-closed: allowlist vazia, credencial ausente ou canal não autorizado"
+     "tokens": 71,
+     "summary": "A MALICE já roda no z-server-01 (Hermes) e conversa com o Hil por outros canais. Aqui ela ganha o Discord, com a"
     },
-    {"anchor": "arquitetura-proposta", "title": "Arquitetura proposta", "level": 2, "tokens": 111, "summary": "Python 3.11+, discord.py, SQLite embutido, OpenRouter por ambiente."},
+    {"anchor": "quem-usa", "title": "Quem usa", "level": 2, "tokens": 53, "summary": "Só o ID de usuário do Hil, em DM ou num canal privado definido na configuração."},
+    {"anchor": "o-que-faz", "title": "O que faz", "level": 2, "tokens": 153, "summary": "RF Requisito"},
+    {"anchor": "confirmação-para-o-servidor", "title": "Confirmação para o servidor", "level": 2, "tokens": 126, "summary": "Duas faixas, decisão do Hil:"},
+    {"anchor": "aceite", "title": "Aceite", "level": 2, "tokens": 78, "summary": "Mensagem de outra conta não recebe resposta nem executa nada."}
+   ]
+  },
+  {
+   "id": "reserva-em-dia-bots.plano",
+   "path": ".docs/plano.md",
+   "title": "Plano de construção dos três bots",
+   "summary": "Ordem das tarefas dos três bots, o que cada uma entrega e onde o Hil precisa agir.",
+   "kind": "plan",
+   "status": "draft",
+   "tags": [
+    "reserva-em-dia-bots"
+   ],
+   "parent": "reserva-em-dia-bots",
+   "children": [],
+   "updated": "2026-12-08",
+   "bytes": 1335,
+   "tokens": 382,
+   "sections": [
+    {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 32, "summary": "As tarefas moram no cockpit com estes códigos. Cada uma começa por teste e termina com commit."},
+    {"anchor": "tarefas", "title": "Tarefas", "level": 2, "tokens": 202, "summary": "Código Entrega Depende de"},
     {
-     "anchor": "decisões-que-dependem-do-hil",
-     "title": "Decisões que dependem do Hil",
+     "anchor": "onde-o-hil-age",
+     "title": "Onde o Hil age",
      "level": 2,
-     "tokens": 352,
-     "summary": "Bot só de gestão ou também atende membros em canal de ajuda? (PREPO cobre isso)"
+     "tokens": 56,
+     "summary": "Antes da 28: preencher os tokens, conferir o FAQ, convidar os bots com as permissões dos PRDs, posicionar os"
+    }
+   ]
+  },
+  {
+   "id": "reserva-em-dia-bots.prd",
+   "path": ".docs/prd.md",
+   "title": "PRD: os três bots e o que é comum a eles",
+   "summary": "Visão dos três bots (MALICE, RESERVO, PREPO), regras comuns, fora de escopo e critérios de pronto. Cada bot tem o seu PRD.",
+   "kind": "plan",
+   "status": "draft",
+   "tags": [
+    "reserva-em-dia-bots"
+   ],
+   "parent": "reserva-em-dia-bots",
+   "children": [],
+   "updated": "2026-12-08",
+   "bytes": 2620,
+   "tokens": 749,
+   "sections": [
+    {
+     "anchor": "contexto",
+     "title": "Contexto",
+     "level": 2,
+     "tokens": 221,
+     "summary": "O servidor do Reserva em Dia no Discord terá três bots, definidos pelo Hil em 08/12/2026. Este documento traz o"
+    },
+    {"anchor": "regras-comuns", "title": "Regras comuns", "level": 2, "tokens": 205, "summary": "Sem IA em RESERVO e PREPO na primeira versão. A MALICE usa a IA que já usa hoje."},
+    {
+     "anchor": "fora-desta-versão",
+     "title": "Fora desta versão",
+     "level": 2,
+     "tokens": 105,
+     "summary": "IA no RESERVO e no PREPO; cobrança e liberação automática de assinante (a Hotmart é a fase P5 do portal; até lá o"
+    },
+    {"anchor": "critérios-de-pronto", "title": "Critérios de pronto", "level": 2, "tokens": 113, "summary": "python3 -m pytest -q verde, sem rede."}
+   ]
+  },
+  {
+   "id": "reserva-em-dia-bots.prepo",
+   "path": ".docs/prd-prepo.md",
+   "title": "PRD do PREPO: dúvidas, boas-vindas e edições",
+   "summary": "Comandos e menção do PREPO, níveis de acesso, de onde vêm as respostas e avisos de edição nova.",
+   "kind": "plan",
+   "status": "draft",
+   "tags": [
+    "reserva-em-dia-bots"
+   ],
+   "parent": "reserva-em-dia-bots",
+   "children": [],
+   "updated": "2026-12-08",
+   "bytes": 2509,
+   "tokens": 717,
+   "sections": [
+    {
+     "anchor": "contexto",
+     "title": "Contexto",
+     "level": 2,
+     "tokens": 59,
+     "summary": "Bot aberto a todos do servidor, com um nível extra para membro ativo. Sem IA: responde com o que está escrito na"
+    },
+    {"anchor": "níveis", "title": "Níveis", "level": 2, "tokens": 95, "summary": "Nível Como é reconhecido Recebe"},
+    {"anchor": "comandos", "title": "Comandos", "level": 2, "tokens": 254, "summary": "RF Comando O que faz"},
+    {"anchor": "fontes", "title": "Fontes", "level": 2, "tokens": 84, "summary": "Base: prepo-faq.md, editável pela tela Conhecimento do cockpit; o bot relê sem reiniciar."},
+    {"anchor": "aceite", "title": "Aceite", "level": 2, "tokens": 84, "summary": "/conteudo negado a quem não tem cargo de membro."},
+    {
+     "anchor": "permissões-do-app-no-discord",
+     "title": "Permissões do app no Discord",
+     "level": 2,
+     "tokens": 40,
+     "summary": "View Channels, Send Messages, Embed Links, Read Message History. Sem permissões de moderação."
     }
    ]
   },
   {
    "id": "reserva-em-dia-bots.regras",
    "path": ".docs/regras.md",
-   "title": "Regras: limites do bot e do trabalho",
-   "summary": "Regras de operação e de trabalho do projeto: bot privado de gestão, sem ação administrativa, segredos, intents mínimos e aprovação humana.",
+   "title": "Regras: limites dos bots e do trabalho",
+   "summary": "Regras que valem para código, docs e tarefas: confirmação humana, segredos, intents, aprovação para implantar.",
    "kind": "plan",
    "status": "stable",
    "tags": [
@@ -218,13 +333,43 @@
    "parent": "reserva-em-dia-bots",
    "children": [],
    "updated": "2026-12-08",
-   "bytes": 2375,
-   "tokens": 679,
+   "bytes": 1561,
+   "tokens": 446,
    "sections": [
-    {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 74, "summary": "Regras que valem para qualquer código, doc ou tarefa deste projeto. O que estiver"},
-    {"anchor": "limites-do-bot", "title": "Limites do bot", "level": 2, "tokens": 194, "summary": "Privado de gestão. Só administradores (ID de usuário ou cargo) em canais"},
-    {"anchor": "segredos-e-dados", "title": "Segredos e dados", "level": 2, "tokens": 101, "summary": "Token do Discord e chave do OpenRouter só por zvault ou .env do serviço"},
-    {"anchor": "trabalho-no-projeto", "title": "Trabalho no projeto", "level": 2, "tokens": 201, "summary": "Tarefas moram no cockpit; .todo/ é histórico."}
+    {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 30, "summary": "Estas regras vencem a conveniência de implementação. Requisitos em prd.md."},
+    {"anchor": "limites-dos-bots", "title": "Limites dos bots", "level": 2, "tokens": 134, "summary": "Nenhuma punição sem confirmação humana (RESERVO); nada por detecção automática."},
+    {"anchor": "segredos-e-dados", "title": "Segredos e dados", "level": 2, "tokens": 52, "summary": "Tokens só em /etc/reserva-bots/; .env.example só com nomes."},
+    {"anchor": "trabalho-no-projeto", "title": "Trabalho no projeto", "level": 2, "tokens": 129, "summary": "Tarefas moram no cockpit; .todo/ é histórico."}
+   ]
+  },
+  {
+   "id": "reserva-em-dia-bots.reservo",
+   "path": ".docs/prd-reservo.md",
+   "title": "PRD do RESERVO: moderação com confirmação",
+   "summary": "Comandos de moderação, quem confirma cada ação, travas de segurança, registro e relatório do RESERVO.",
+   "kind": "plan",
+   "status": "draft",
+   "tags": [
+    "reserva-em-dia-bots"
+   ],
+   "parent": "reserva-em-dia-bots",
+   "children": [],
+   "updated": "2026-12-08",
+   "bytes": 2820,
+   "tokens": 806,
+   "sections": [
+    {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 50, "summary": "Bot de moderação para moderadores e administradores. Decisão do Hil: ele executa a ação, depois que uma"},
+    {"anchor": "comandos", "title": "Comandos", "level": 2, "tokens": 260, "summary": "RF Comando O que faz"},
+    {"anchor": "confirmação", "title": "Confirmação", "level": 2, "tokens": 128, "summary": "O comando cria um cartão no canal privado da moderação com Confirmar e Cancelar. Nada muda antes."},
+    {"anchor": "travas", "title": "Travas", "level": 2, "tokens": 108, "summary": "Recusa agir sobre administradores, moderadores, bots, o próprio autor e quem está acima dele na hierarquia."},
+    {"anchor": "aceite", "title": "Aceite", "level": 2, "tokens": 79, "summary": "Moderador não consegue confirmar expulsão ou ban."},
+    {
+     "anchor": "permissões-do-app-no-discord",
+     "title": "Permissões do app no Discord",
+     "level": 2,
+     "tokens": 79,
+     "summary": "Moderate Members, Kick Members, Ban Members, Manage Messages, Read Message History, View Channels,"
+    }
    ]
   }
  ]

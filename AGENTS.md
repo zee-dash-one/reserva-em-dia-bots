@@ -23,10 +23,12 @@ O cockpit marca a tarefa como em andamento ao começar e como feita quando você
 
 ## Regras deste projeto
 
-- Bot **privado de gestão** para administradores. Não é bot público, não atende membros comuns e não responde DM.
-- Sem pedido explícito do Hil, **nunca**: convidar bot, criar app no Discord, enviar mensagem, fazer deploy ou push.
-- Segredos só via `zvault` ou `.env` (ignorado pelo Git). Nunca em código, log, auditoria ou resposta; `.env.example` só com nomes.
-- Intents mínimos: `Intents(guilds=True)`. Sem `message_content`, `members`, `presences` ou DM no MVP.
-- Nenhuma ação administrativa automática: sem cargo, ban, kick, apagar/editar mensagem ou permissão. Aprovação de rascunho não publica.
-- Autorização fail-closed: allowlist vazia ou credencial ausente aborta a subida; negação é efêmera e auditada.
-- Documentar em português em `.docs/`; decisão incerta fica marcada em `.docs/decisoes.md`, não preenchida com palpite.
+Três bots: **MALICE** (só o Hil), **RESERVO** (moderação com confirmação) e **PREPO** (dúvidas e boas-vindas).
+Leia `.docs/prd.md` e `.docs/regras.md` antes de mudar código.
+
+- Sem pedido explícito do Hil, **nunca**: convidar bot, criar app no Discord, enviar mensagem, subir container,
+  reiniciar a MALICE, implantar ou fazer push.
+- Segredos só em `/etc/reserva-bots/<bot>.env`. Nunca em código, log, registro ou resposta; `.env.example` só com nomes.
+- Sem intents privilegiados no RESERVO e no PREPO. Nenhuma punição sem confirmação humana.
+- Falha fechada: configuração ou credencial ausente impede a subida; dúvida de direito nega.
+- Documentar em português em `.docs/`; decisão incerta vai para `.docs/decisoes.md`, não vira palpite.

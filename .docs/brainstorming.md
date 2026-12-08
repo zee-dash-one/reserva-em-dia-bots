@@ -1,7 +1,7 @@
 ---
 id: reserva-em-dia-bots.brainstorming
 title: "Brainstorming: ideia, público e objetivos"
-summary: "Problema, público, objetivos, não-objetivos, alternativas e riscos dos bots do Discord do Reserva em Dia."
+summary: Problema, público, objetivos, não-objetivos, alternativas e riscos dos bots do Discord do Reserva em Dia.
 kind: plan
 tags: [reserva-em-dia-bots]
 parent: reserva-em-dia-bots
@@ -18,8 +18,8 @@ Discord passa a ter **três bots**.
 
 | Bot | Para quem | Papel |
 | --- | --- | --- |
-| Gestão | Administradores | Produzir e organizar conteúdo: rascunhos, pauta e resumo de metadados. Propõe; o administrador decide. É o MVP que o restante deste documento descreve. |
-| Comunidade | Público do servidor | Interação dos membros com o projeto. Canais, comandos e limites ainda não definidos. |
+| RESERVO | Administradores | Produzir e organizar conteúdo: rascunhos, pauta e resumo de metadados. Propõe; o administrador decide. É o MVP que o restante deste documento descreve. |
+| PREPO | Público do servidor | Interação dos membros com o projeto. Canais, comandos e limites ainda não definidos. |
 | MALICE (Hermes) | Hil e administração | Assistente pessoal já em operação no `z-server-01`; gerencia os conteúdos e as postagens novas do projeto. |
 
 O bot de gestão segue as decisões de 07/12/2026 (`.todo/README.md` e tarefas

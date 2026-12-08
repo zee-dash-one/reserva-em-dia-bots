@@ -4,10 +4,18 @@
  "root": "reserva-em-dia-bots",
  "docs_dir": ".docs",
  "budgets": {"index_bytes": 4096, "doc_bytes": 12288, "section_bytes": 6144},
- "count": 4,
- "tokens_total": 4592,
+ "count": 7,
+ "tokens_total": 6799,
  "tags": {
-  "reserva-em-dia-bots": ["reserva-em-dia-bots", "reserva-em-dia-bots.brainstorming", "reserva-em-dia-bots.plano", "reserva-em-dia-bots.prd"]
+  "reserva-em-dia-bots": [
+   "reserva-em-dia-bots",
+   "reserva-em-dia-bots.arquitetura",
+   "reserva-em-dia-bots.brainstorming",
+   "reserva-em-dia-bots.decisoes",
+   "reserva-em-dia-bots.plano",
+   "reserva-em-dia-bots.prd",
+   "reserva-em-dia-bots.regras"
+  ]
  },
  "docs": [
   {
@@ -21,12 +29,43 @@
     "reserva-em-dia-bots"
    ],
    "parent": null,
-   "children": ["reserva-em-dia-bots.brainstorming", "reserva-em-dia-bots.prd", "reserva-em-dia-bots.plano"],
-   "updated": "2026-12-07",
-   "bytes": 751,
-   "tokens": 215,
+   "children": [
+    "reserva-em-dia-bots.brainstorming",
+    "reserva-em-dia-bots.prd",
+    "reserva-em-dia-bots.plano",
+    "reserva-em-dia-bots.regras",
+    "reserva-em-dia-bots.arquitetura",
+    "reserva-em-dia-bots.decisoes"
+   ],
+   "updated": "2026-12-08",
+   "bytes": 1112,
+   "tokens": 318,
    "sections": [
-    {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 134, "summary": "Mapa da documentação. Cada documento novo entra na tabela abaixo."}
+    {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 237, "summary": "Mapa da documentação. Cada documento novo entra na tabela abaixo."}
+   ]
+  },
+  {
+   "id": "reserva-em-dia-bots.arquitetura",
+   "path": ".docs/arquitetura.md",
+   "title": "Arquitetura: módulos, fluxo e dados",
+   "summary": "Arquitetura proposta do MVP: Python 3.11+ e discord.py, módulos em bots/gestao/, SQLite, OpenRouter por ambiente e auditoria JSONL.",
+   "kind": "plan",
+   "status": "draft",
+   "tags": [
+    "reserva-em-dia-bots"
+   ],
+   "parent": "reserva-em-dia-bots",
+   "children": [],
+   "updated": "2026-12-08",
+   "bytes": 2909,
+   "tokens": 832,
+   "sections": [
+    {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 59, "summary": "Proposta registrada no prd.md. Nada implementado; os nomes abaixo"},
+    {"anchor": "stack", "title": "Stack", "level": 2, "tokens": 68, "summary": "Python 3.11+, discord.py."},
+    {"anchor": "módulos-botsgestao", "title": "Módulos (`bots/gestao/`)", "level": 2, "tokens": 236, "summary": "Módulo Responsabilidade"},
+    {"anchor": "fluxo-de-um-comando", "title": "Fluxo de um comando", "level": 2, "tokens": 119, "summary": "Interação chega; admin_only valida usuário/cargo e canal."},
+    {"anchor": "dados-locais", "title": "Dados locais", "level": 2, "tokens": 106, "summary": "SQLite: rascunhos (status='rascunho'/aprovado), pauta, cota por dia."},
+    {"anchor": "fora-da-arquitetura", "title": "Fora da arquitetura", "level": 2, "tokens": 137, "summary": "Publicação automática, moderação, leitura de message_content, banco externo,"}
    ]
   },
   {
@@ -74,6 +113,27 @@
     {"anchor": "recomendação", "title": "Recomendação", "level": 3, "tokens": 76, "summary": "A. É a opção que já tem decisões, tarefas e critérios de aceite escritos, e a"},
     {"anchor": "riscos", "title": "Riscos", "level": 2, "tokens": 296, "summary": "Aprovação e credenciais: criar app, convidar bot e obter token dependem do"},
     {"anchor": "perguntas-abertas-para-o-hil", "title": "Perguntas abertas para o Hil", "level": 2, "tokens": 242, "summary": "O bot é só de gestão ou também deve atender membros em canal de ajuda?"}
+   ]
+  },
+  {
+   "id": "reserva-em-dia-bots.decisoes",
+   "path": ".docs/decisoes.md",
+   "title": "Decisões pendentes do Hil",
+   "summary": "Lista única de decisões abertas do PRD, com o padrão proposto enquanto o Hil não decide.",
+   "kind": "plan",
+   "status": "draft",
+   "tags": [
+    "reserva-em-dia-bots"
+   ],
+   "parent": "reserva-em-dia-bots",
+   "children": [],
+   "updated": "2026-12-08",
+   "bytes": 2073,
+   "tokens": 593,
+   "sections": [
+    {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 74, "summary": "Decisões que mudam escopo, acesso ou operação. Enquanto não decididas, o projeto"},
+    {"anchor": "abertas", "title": "Abertas", "level": 2, "tokens": 315, "summary": "# Decisão Padrão proposto até o Hil decidir"},
+    {"anchor": "como-fechar", "title": "Como fechar", "level": 2, "tokens": 115, "summary": "O Hil responde na tarefa correspondente do cockpit; a decisão vira linha fechada"}
    ]
   },
   {
@@ -127,6 +187,28 @@
     },
     {"anchor": "arquitetura-proposta", "title": "Arquitetura proposta", "level": 2, "tokens": 93, "summary": "Python 3.11+, discord.py, SQLite embutido, OpenRouter por ambiente, módulos em"},
     {"anchor": "decisões-que-dependem-do-hil", "title": "Decisões que dependem do Hil", "level": 2, "tokens": 261, "summary": "Bot só de gestão ou também atende membros em canal de ajuda?"}
+   ]
+  },
+  {
+   "id": "reserva-em-dia-bots.regras",
+   "path": ".docs/regras.md",
+   "title": "Regras: limites do bot e do trabalho",
+   "summary": "Regras de operação e de trabalho do projeto: bot privado de gestão, sem ação administrativa, segredos, intents mínimos e aprovação humana.",
+   "kind": "plan",
+   "status": "stable",
+   "tags": [
+    "reserva-em-dia-bots"
+   ],
+   "parent": "reserva-em-dia-bots",
+   "children": [],
+   "updated": "2026-12-08",
+   "bytes": 2375,
+   "tokens": 679,
+   "sections": [
+    {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 74, "summary": "Regras que valem para qualquer código, doc ou tarefa deste projeto. O que estiver"},
+    {"anchor": "limites-do-bot", "title": "Limites do bot", "level": 2, "tokens": 194, "summary": "Privado de gestão. Só administradores (ID de usuário ou cargo) em canais"},
+    {"anchor": "segredos-e-dados", "title": "Segredos e dados", "level": 2, "tokens": 101, "summary": "Token do Discord e chave do OpenRouter só por zvault ou .env do serviço"},
+    {"anchor": "trabalho-no-projeto", "title": "Trabalho no projeto", "level": 2, "tokens": 201, "summary": "Tarefas moram no cockpit; .todo/ é histórico."}
    ]
   }
  ]

@@ -5,7 +5,7 @@
  "docs_dir": ".docs",
  "budgets": {"index_bytes": 4096, "doc_bytes": 12288, "section_bytes": 6144},
  "count": 11,
- "tokens_total": 7525,
+ "tokens_total": 7558,
  "tags": {
   "reserva-em-dia-bots": [
    "reserva-em-dia-bots",
@@ -183,13 +183,19 @@
    "parent": "reserva-em-dia-bots",
    "children": [],
    "updated": "2026-12-08",
-   "bytes": 1710,
-   "tokens": 489,
+   "bytes": 1751,
+   "tokens": 501,
    "sections": [
     {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 55, "summary": "Cada seção abaixo vira um assunto do /faq. A primeira linha Palavras: ajuda a busca. Rascunho tirado do PRD"},
     {"anchor": "o-que-é-o-reserva-em-dia", "title": "O que é o Reserva em Dia", "level": 2, "tokens": 63, "summary": "Palavras: o que é, projeto, portal, sobre"},
     {"anchor": "isto-é-um-canal-de-alerta", "title": "Isto é um canal de alerta", "level": 2, "tokens": 79, "summary": "Palavras: alerta, emergência, defesa civil, enchente, risco"},
-    {"anchor": "quanto-custa", "title": "Quanto custa", "level": 2, "tokens": 71, "summary": "Palavras: preço, valor, plano, assinatura, essencial, completo, ebook"},
+    {
+     "anchor": "quanto-custa-a-assinatura",
+     "title": "Quanto custa a assinatura",
+     "level": 2,
+     "tokens": 82,
+     "summary": "Palavras: planos, plano, assinatura, mensalidade, essencial, completo, ebook, quanto custa assinar"
+    },
     {"anchor": "quem-é-membro", "title": "Quem é membro", "level": 2, "tokens": 71, "summary": "Palavras: membro, ebook dá acesso, discord, acesso"},
     {"anchor": "por-onde-começo", "title": "Por onde começo", "level": 2, "tokens": 61, "summary": "Palavras: começar, calculadora, quiz, preparada, primeiro passo"}
    ]
@@ -263,8 +269,8 @@
    "parent": "reserva-em-dia-bots",
    "children": [],
    "updated": "2026-12-08",
-   "bytes": 2620,
-   "tokens": 749,
+   "bytes": 2693,
+   "tokens": 770,
    "sections": [
     {
      "anchor": "contexto",
@@ -273,7 +279,7 @@
      "tokens": 221,
      "summary": "O servidor do Reserva em Dia no Discord terá três bots, definidos pelo Hil em 08/12/2026. Este documento traz o"
     },
-    {"anchor": "regras-comuns", "title": "Regras comuns", "level": 2, "tokens": 205, "summary": "Sem IA em RESERVO e PREPO na primeira versão. A MALICE usa a IA que já usa hoje."},
+    {"anchor": "regras-comuns", "title": "Regras comuns", "level": 2, "tokens": 226, "summary": "Sem IA em RESERVO e PREPO na primeira versão. A MALICE usa a IA que já usa hoje."},
     {
      "anchor": "fora-desta-versão",
      "title": "Fora desta versão",

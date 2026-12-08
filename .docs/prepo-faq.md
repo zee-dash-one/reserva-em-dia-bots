@@ -30,9 +30,9 @@ Palavras: alerta, emergência, defesa civil, enchente, risco
 Não. O Reserva em Dia não é canal de alerta oficial. Para alertas da Defesa Civil, envie seu CEP por SMS para
 40199. Em emergência, ligue 199 (Defesa Civil) ou 193 (Bombeiros).
 
-## Quanto custa
+## Quanto custa a assinatura
 
-Palavras: preço, valor, plano, assinatura, essencial, completo, ebook
+Palavras: planos, plano, assinatura, mensalidade, essencial, completo, ebook, quanto custa assinar
 
 Ebook R$ 47; miniebook R$ 19,90; plano personalizado R$ 14,90; Essencial R$ 14,90 por mês ou R$ 149 por ano;
 Completo R$ 24,90 por mês ou R$ 247 por ano.

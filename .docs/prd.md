@@ -30,7 +30,8 @@ Quem entra no servidor: **qualquer pessoa**. Salas e conteúdo exclusivos são d
 - **Nada acontece sozinho contra um membro:** toda punição nasce de um comando e de uma confirmação humana.
 - **Falha fechada:** token ou configuração obrigatória ausente impede o bot de subir.
 - **Segredos** só nos arquivos protegidos do servidor, fora do Git; nunca em log ou resposta.
-- **Privacidade:** sem o intent privilegiado de conteúdo de mensagem; o bot só lê o texto de quem o menciona.
+- **Privacidade:** sem o intent privilegiado de conteúdo de mensagem. O PREPO recebe o texto só das mensagens que o
+  mencionam; para isso usa o intent comum de mensagens do servidor.
 - **Registro:** toda ação e toda negação são gravadas, sem texto de mensagens de membros.
 - **Não é alerta oficial:** onde houver risco, citar SMS 40199 (Defesa Civil), 199 e 193. Tom calmo.
 

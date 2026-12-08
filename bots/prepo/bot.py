@@ -1,0 +1,165 @@
+"""PREPO no Discord: dúvidas, boas-vindas, planos e edições. Só responde com o que está na base ou no portal."""
+
+from __future__ import annotations
+
+import asyncio
+import datetime as dt
+import logging
+import re
+import time
+from typing import Optional
+
+import discord
+from discord import app_commands
+from discord.ext import tasks
+
+from bots.prepo import faq, portal, watcher
+
+log = logging.getLogger("prepo")
+NOBODY = discord.AllowedMentions.none()
+RATE, WINDOW = 5, 60                       # respostas a menção por pessoa por minuto
+SAFETY = ("O Reserva em Dia não é canal de alerta oficial. Alertas da Defesa Civil: envie seu CEP por SMS para 40199. "
+          "Emergência: 199 (Defesa Civil) ou 193 (Bombeiros).")
+UNKNOWN = "Essa eu não sei. Veja os assuntos com `/faq` ou pergunte à moderação."
+MEMBER_PAGES = (("Boletim mensal", "/boletim/"), ("Histórico", "/historico/"), ("Mapa de riscos", "/mapa/"))
+
+
+def answer_of(topic) -> str:
+    return f"**{topic.title}**\n{topic.answer}"[:1900]
+
+
+def edition_text(edition) -> str:
+    try:
+        date = dt.date.fromisoformat(edition.date[:10]).strftime("%d/%m/%Y")
+    except ValueError:
+        date = "sem data"
+    titles = "\n".join(f"• {t}" for t in edition.titles)
+    return f"**Edição {edition.number}** ({date})\n{titles}\n{edition.link}"[:1900]
+
+
+class Prepo(discord.Client):
+    def __init__(self, cfg, db):
+        super().__init__(intents=discord.Intents(guilds=True, guild_messages=True), allowed_mentions=NOBODY)
+        self.cfg, self.db = cfg, db
+        self.base = faq.Base(cfg.faq_path)
+        self.portal = portal.Portal(cfg.portal_api, cfg.portal_site)
+        self.tree = app_commands.CommandTree(self)
+        self._asked: dict = {}
+        register(self)
+
+    async def setup_hook(self):
+        await self.tree.sync(guild=discord.Object(id=self.cfg.guild))
+        if self.cfg.editions_channel:
+            self.watch_editions.start()
+
+    async def on_ready(self):
+        log.info("PREPO no ar")
+
+    def is_member(self, user) -> bool:
+        return bool({role.id for role in getattr(user, "roles", [])} & self.cfg.member_roles)
+
+    async def say(self, interaction, text):
+        send = interaction.followup.send if interaction.response.is_done() else interaction.response.send_message
+        await send(text[:1990], ephemeral=True, allowed_mentions=NOBODY)
+
+    async def cmd_ajuda(self, i):
+        await self.say(i, "Eu respondo dúvidas sobre o Reserva em Dia.\n`/comecar`, `/faq`, `/planos`, `/edicao`, "
+                          "`/conteudo` (membros), `/meunivel`. Também dá para me marcar com uma pergunta.\n\n" + SAFETY)
+
+    async def cmd_comecar(self, i):
+        await self.say(i, "Bem-vindo ao Reserva em Dia.\n1. Leia as regras do servidor.\n"
+                          f"2. Faça o quiz e use a calculadora em {self.cfg.portal_site}\n"
+                          "3. Tire dúvidas com `/faq` ou me marcando.\n4. Veja os planos com `/planos`.\n\n" + SAFETY)
+
+    async def cmd_faq(self, i, termo: Optional[str]):
+        if not termo:
+            return await self.say(i, "Assuntos:\n" + "\n".join(f"• {t.title}" for t in self.base.topics()))
+        topic = self.base.search(termo)
+        await self.say(i, answer_of(topic) if topic else UNKNOWN)
+
+    async def cmd_planos(self, i):
+        topic = self.base.get("Quanto custa a assinatura")
+        text = answer_of(topic) if topic else "Os planos estão no portal."
+        await self.say(i, f"{text}\n{self.cfg.portal_site}")
+
+    async def cmd_edicao(self, i):
+        await i.response.defer(ephemeral=True)
+        try:
+            edition = await asyncio.to_thread(self.portal.latest)
+        except portal.PortalDown:
+            return await self.say(i, "O portal não respondeu agora. Tente de novo daqui a pouco.")
+        await self.say(i, edition_text(edition) if edition else "Ainda não há edição publicada.")
+
+    async def cmd_conteudo(self, i):
+        if not self.is_member(i.user):
+            return await self.say(i, "Este conteúdo é só para membros ativos. Veja `/planos`.")
+        await self.say(i, "Áreas de membro (entre com o seu acesso):\n" +
+                       "\n".join(f"• {name}: {self.cfg.portal_site}{path}" for name, path in MEMBER_PAGES))
+
+    async def cmd_meunivel(self, i):
+        level = "Membro" if self.is_member(i.user) else "Visitante"
+        await self.say(i, f"Seu nível aqui: **{level}**.")
+
+    def _throttled(self, user_id: int) -> bool:
+        now = time.monotonic()
+        recent = [t for t in self._asked.get(user_id, []) if now - t < WINDOW]
+        self._asked[user_id] = recent + ([now] if len(recent) < RATE else [])
+        return len(recent) >= RATE
+
+    async def on_message(self, message):
+        if message.author.bot or message.guild is None or message.guild.id != self.cfg.guild:
+            return
+        if self.user not in message.mentions and all(m.id != self.user.id for m in message.mentions):
+            return
+        question = re.sub(r"<@!?[0-9]+>", " ", message.content or "").strip()
+        if self._throttled(message.author.id):
+            return
+        topic = self.base.search(question)
+        try:
+            await message.reply(answer_of(topic) if topic else UNKNOWN, mention_author=False, allowed_mentions=NOBODY)
+        except discord.HTTPException:
+            log.warning("sem permissão para responder no canal")
+
+    async def post_edition(self, edition):
+        channel = self.get_channel(self.cfg.editions_channel)
+        if channel is None:
+            raise RuntimeError("canal de edições não encontrado")
+        await channel.send("Saiu edição nova.\n" + edition_text(edition), allowed_mentions=NOBODY)
+
+    @tasks.loop(minutes=15)
+    async def watch_editions(self):
+        try:
+            await watcher.announce(self.db, self.portal, self.post_edition)
+        except portal.PortalDown:
+            log.warning("portal indisponível; tento de novo depois")
+        except Exception:  # noqa: BLE001 - o vigia nunca para
+            log.exception("falha ao anunciar edição")
+
+    @watch_editions.before_loop
+    async def _ready(self):
+        await self.wait_until_ready()
+
+
+def register(bot: Prepo) -> None:
+    guild = discord.Object(id=bot.cfg.guild)
+
+    def simple(name, description, handler):
+        async def run(interaction: discord.Interaction):
+            await handler(interaction)
+        bot.tree.add_command(app_commands.Command(name=name, description=description, callback=run), guild=guild)
+
+    simple("ajuda", "O que o PREPO faz", bot.cmd_ajuda)
+    simple("comecar", "Roteiro para quem acabou de chegar", bot.cmd_comecar)
+    simple("planos", "Planos e preços", bot.cmd_planos)
+    simple("edicao", "Última edição publicada no portal", bot.cmd_edicao)
+    simple("conteudo", "Conteúdo de membro", bot.cmd_conteudo)
+    simple("meunivel", "Seu nível de acesso", bot.cmd_meunivel)
+
+    @bot.tree.command(name="faq", description="Perguntas frequentes", guild=guild)
+    async def faq_command(i: discord.Interaction, termo: Optional[str] = None):
+        await bot.cmd_faq(i, termo)
+
+    @bot.tree.error
+    async def failed(i: discord.Interaction, error: app_commands.AppCommandError):
+        log.error("erro em comando: %s", type(error).__name__)
+        await bot.say(i, "Algo falhou aqui. Tente de novo.")

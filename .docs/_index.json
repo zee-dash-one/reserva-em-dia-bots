@@ -5,8 +5,9 @@
  "docs_dir": ".docs",
  "budgets": {"index_bytes": 4096, "doc_bytes": 12288, "section_bytes": 6144},
  "count": 12,
- "tokens_total": 8895,
+ "tokens_total": 8902,
  "tags": {
+  "prd": ["reserva-em-dia-bots.malice", "reserva-em-dia-bots.prd", "reserva-em-dia-bots.prepo", "reserva-em-dia-bots.reservo"],
   "reserva-em-dia-bots": [
    "reserva-em-dia-bots",
    "reserva-em-dia-bots.arquitetura",
@@ -235,13 +236,14 @@
    "kind": "plan",
    "status": "draft",
    "tags": [
-    "reserva-em-dia-bots"
+    "reserva-em-dia-bots",
+    "prd"
    ],
    "parent": "reserva-em-dia-bots",
    "children": [],
    "updated": "2026-12-08",
-   "bytes": 2086,
-   "tokens": 596,
+   "bytes": 2091,
+   "tokens": 598,
    "sections": [
     {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 68, "summary": "A MALICE já roda no z-server-01 (Hermes, container malice-hermes). Aqui ela ganha o Discord, com a mesma"},
     {"anchor": "quem-usa", "title": "Quem usa", "level": 2, "tokens": 53, "summary": "Só o ID de usuário do Hil, em DM ou num canal privado definido na configuração."},
@@ -286,13 +288,14 @@
    "kind": "plan",
    "status": "draft",
    "tags": [
-    "reserva-em-dia-bots"
+    "reserva-em-dia-bots",
+    "prd"
    ],
    "parent": "reserva-em-dia-bots",
    "children": [],
    "updated": "2026-12-08",
-   "bytes": 2693,
-   "tokens": 770,
+   "bytes": 2698,
+   "tokens": 771,
    "sections": [
     {
      "anchor": "contexto",
@@ -320,13 +323,14 @@
    "kind": "plan",
    "status": "draft",
    "tags": [
-    "reserva-em-dia-bots"
+    "reserva-em-dia-bots",
+    "prd"
    ],
    "parent": "reserva-em-dia-bots",
    "children": [],
    "updated": "2026-12-08",
-   "bytes": 2509,
-   "tokens": 717,
+   "bytes": 2514,
+   "tokens": 719,
    "sections": [
     {
      "anchor": "contexto",
@@ -378,13 +382,14 @@
    "kind": "plan",
    "status": "draft",
    "tags": [
-    "reserva-em-dia-bots"
+    "reserva-em-dia-bots",
+    "prd"
    ],
    "parent": "reserva-em-dia-bots",
    "children": [],
    "updated": "2026-12-08",
-   "bytes": 2883,
-   "tokens": 824,
+   "bytes": 2888,
+   "tokens": 826,
    "sections": [
     {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 50, "summary": "Bot de moderação para moderadores e administradores. Decisão do Hil: ele executa a ação, depois que uma"},
     {"anchor": "comandos", "title": "Comandos", "level": 2, "tokens": 278, "summary": "RF Comando O que faz"},

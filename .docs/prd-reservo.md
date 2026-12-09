@@ -3,7 +3,7 @@ id: reserva-em-dia-bots.reservo
 title: "PRD do RESERVO: moderação com confirmação"
 summary: "Comandos de moderação, quem confirma cada ação, travas de segurança, registro e relatório do RESERVO."
 kind: plan
-tags: [reserva-em-dia-bots]
+tags: [reserva-em-dia-bots, prd]
 parent: reserva-em-dia-bots
 status: draft
 updated: 2026-12-08

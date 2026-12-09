@@ -3,7 +3,7 @@ id: reserva-em-dia-bots.prd
 title: "PRD: os três bots e o que é comum a eles"
 summary: "Visão dos três bots (MALICE, RESERVO, PREPO), regras comuns, fora de escopo e critérios de pronto. Cada bot tem o seu PRD."
 kind: plan
-tags: [reserva-em-dia-bots]
+tags: [reserva-em-dia-bots, prd]
 parent: reserva-em-dia-bots
 status: draft
 updated: 2026-12-08

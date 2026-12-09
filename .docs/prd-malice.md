@@ -3,7 +3,7 @@ id: reserva-em-dia-bots.malice
 title: "PRD da MALICE no Discord"
 summary: "A própria MALICE (Hermes) no Discord: só o Hil, o que faz no servidor, confirmação antes de comandar o z-server-01."
 kind: plan
-tags: [reserva-em-dia-bots]
+tags: [reserva-em-dia-bots, prd]
 parent: reserva-em-dia-bots
 status: draft
 updated: 2026-12-08

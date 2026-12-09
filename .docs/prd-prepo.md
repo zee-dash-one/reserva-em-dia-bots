@@ -3,7 +3,7 @@ id: reserva-em-dia-bots.prepo
 title: "PRD do PREPO: dúvidas, boas-vindas e edições"
 summary: "Comandos e menção do PREPO, níveis de acesso, de onde vêm as respostas e avisos de edição nova."
 kind: plan
-tags: [reserva-em-dia-bots]
+tags: [reserva-em-dia-bots, prd]
 parent: reserva-em-dia-bots
 status: draft
 updated: 2026-12-08

@@ -99,6 +99,8 @@ def test_creating_is_restricted_by_default():
     t.criar_canal({"nome": "clube", "somente_cargo": "42"})
     overwrites = rest.calls[-1][2]["permission_overwrites"]
     assert overwrites[0] == {"id": "5", "type": 0, "deny": "1024"} and overwrites[1]["id"] == "42"
+    # o bot se inclui: sem isso um canal privado fica fora do alcance dela (não ajusta, não apaga)
+    assert overwrites[2]["type"] == 1 and int(overwrites[2]["allow"]) & (1 << 4) and int(overwrites[2]["allow"]) & 1024
 
 
 def test_posting_never_pings_unless_it_is_the_gated_tool():

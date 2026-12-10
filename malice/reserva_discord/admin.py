@@ -11,6 +11,7 @@ import urllib.request
 API = "https://discord.com/api/v10"
 SNOWFLAKE = re.compile(r"^[0-9]{1,20}$")
 TEXT, VOICE, CATEGORY = 0, 2, 4
+MANAGE_CHANNEL = 1 << 4
 PERMISSIONS = {"ver": 1 << 10, "enviar": 1 << 11, "apagar_mensagens": 1 << 13, "ler_historico": 1 << 16,
                "entrar_voz": 1 << 20, "falar": 1 << 21, "criar_topicos": 1 << 35, "enviar_em_topicos": 1 << 38}
 
@@ -85,9 +86,13 @@ class Tools:
         if a.get("topico"):
             body["topic"] = _text(a["topico"], 1024)
         if a.get("somente_cargo"):                      # privado: todos deixam de ver, o cargo passa a ver
+            # o próprio bot também precisa ver o canal: sem isso ela perde o acesso e não consegue mais ajustá-lo nem apagá-lo
+            me = _id(self.rest("GET", "/users/@me")["id"])
+            own = PERMISSIONS["ver"] | PERMISSIONS["enviar"] | PERMISSIONS["ler_historico"] | MANAGE_CHANNEL
             body["permission_overwrites"] = [
                 {"id": guild, "type": 0, "deny": str(PERMISSIONS["ver"])},
-                {"id": _id(a["somente_cargo"]), "type": 0, "allow": str(PERMISSIONS["ver"])}]
+                {"id": _id(a["somente_cargo"]), "type": 0, "allow": str(PERMISSIONS["ver"])},
+                {"id": me, "type": 1, "allow": str(own)}]
         return self.rest("POST", f"/guilds/{guild}/channels", body)
 
     def criar_cargo(self, a):

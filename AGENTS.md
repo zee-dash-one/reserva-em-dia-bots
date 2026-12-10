@@ -21,6 +21,12 @@ Projeto gerenciado pelo z-cockpit. As tarefas moram no cockpit, não em arquivos
 
 O cockpit marca a tarefa como em andamento ao começar e como feita quando você termina sem erro.
 
+## Documentação dos bots e a MALICE
+
+Mudou comando, comportamento ou documento de qualquer bot: atualize o `.docs/` (é a base de conhecimento que o
+cockpit mostra aos agentes) e rode `sudo deploy/malice.sh --treinar`, para a MALICE aprender. O Hil autorizou esse
+treino como padrão em 10/12/2026: ele não reinicia nada. Documento novo que ela deva saber entra no `treinar()`.
+
 ## Regras deste projeto
 
 Três bots: **MALICE** (só o Hil), **RESERVO** (moderação com confirmação) e **PREPO** (dúvidas e boas-vindas).

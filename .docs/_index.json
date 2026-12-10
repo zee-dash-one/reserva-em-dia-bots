@@ -4,21 +4,29 @@
  "root": "reserva-em-dia-bots",
  "docs_dir": ".docs",
  "budgets": {"index_bytes": 4096, "doc_bytes": 12288, "section_bytes": 6144},
- "count": 12,
- "tokens_total": 8902,
+ "count": 15,
+ "tokens_total": 11783,
  "tags": {
+  "comandos": ["reserva-em-dia-bots.comandos"],
+  "discord": ["reserva-em-dia-bots.comandos", "reserva-em-dia-bots.licoes-discord", "reserva-em-dia-bots.prepo-respostas"],
+  "malice": ["reserva-em-dia-bots.licoes-discord"],
+  "operacao": ["reserva-em-dia-bots.licoes-discord"],
   "prd": ["reserva-em-dia-bots.malice", "reserva-em-dia-bots.prd", "reserva-em-dia-bots.prepo", "reserva-em-dia-bots.reservo"],
+  "prepo": ["reserva-em-dia-bots.prepo-respostas"],
   "reserva-em-dia-bots": [
    "reserva-em-dia-bots",
    "reserva-em-dia-bots.arquitetura",
    "reserva-em-dia-bots.brainstorming",
+   "reserva-em-dia-bots.comandos",
    "reserva-em-dia-bots.decisoes",
    "reserva-em-dia-bots.deploy",
    "reserva-em-dia-bots.faq",
+   "reserva-em-dia-bots.licoes-discord",
    "reserva-em-dia-bots.malice",
    "reserva-em-dia-bots.plano",
    "reserva-em-dia-bots.prd",
    "reserva-em-dia-bots.prepo",
+   "reserva-em-dia-bots.prepo-respostas",
    "reserva-em-dia-bots.regras",
    "reserva-em-dia-bots.reservo"
   ]
@@ -41,18 +49,21 @@
     "reserva-em-dia-bots.reservo",
     "reserva-em-dia-bots.prepo",
     "reserva-em-dia-bots.faq",
+    "reserva-em-dia-bots.prepo-respostas",
+    "reserva-em-dia-bots.licoes-discord",
     "reserva-em-dia-bots.arquitetura",
     "reserva-em-dia-bots.decisoes",
     "reserva-em-dia-bots.regras",
     "reserva-em-dia-bots.plano",
     "reserva-em-dia-bots.deploy",
-    "reserva-em-dia-bots.brainstorming"
+    "reserva-em-dia-bots.brainstorming",
+    "reserva-em-dia-bots.comandos"
    ],
    "updated": "2026-12-08",
-   "bytes": 1180,
-   "tokens": 338,
+   "bytes": 1341,
+   "tokens": 384,
    "sections": [
-    {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 257, "summary": "Mapa da documentação. Cada documento novo entra na tabela abaixo."}
+    {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 303, "summary": "Mapa da documentação. Cada documento novo entra na tabela abaixo."}
    ]
   },
   {
@@ -146,6 +157,30 @@
    ]
   },
   {
+   "id": "reserva-em-dia-bots.comandos",
+   "path": ".docs/comandos-bots.md",
+   "title": "Comandos do PREPO e do RESERVO no Discord",
+   "summary": "Lista dos comandos de barra dos dois bots, com exemplos e quem confirma cada ação.",
+   "kind": "reference",
+   "status": "stable",
+   "tags": [
+    "reserva-em-dia-bots",
+    "discord",
+    "comandos"
+   ],
+   "parent": "reserva-em-dia-bots",
+   "children": [],
+   "updated": "2026-12-10",
+   "bytes": 2018,
+   "tokens": 577,
+   "sections": [
+    {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 69, "summary": "São comandos de barra: digite / no Discord e escolha. Só uma pessoa os usa; um bot (a MALICE inclusive) não"},
+    {"anchor": "lista-de-comandos", "title": "Lista de comandos", "level": 2, "tokens": 409, "summary": ""},
+    {"anchor": "prepo-qualquer-pessoa", "title": "PREPO (qualquer pessoa)", "level": 3, "tokens": 146, "summary": "Comando O que faz"},
+    {"anchor": "reservo-moderação", "title": "RESERVO (moderação)", "level": 3, "tokens": 257, "summary": "Comando Exemplo Quem confirma"}
+   ]
+  },
+  {
    "id": "reserva-em-dia-bots.decisoes",
    "path": ".docs/decisoes.md",
    "title": "Decisões do Hil e pendências",
@@ -186,15 +221,15 @@
    "parent": "reserva-em-dia-bots",
    "children": [],
    "updated": "2026-12-08",
-   "bytes": 4208,
-   "tokens": 1203,
+   "bytes": 6429,
+   "tokens": 1837,
    "sections": [
     {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 63, "summary": "O código está pronto e testado sem rede. Falta o que só o Hil pode fazer (portal do Discord e tokens) e o que"},
     {"anchor": "1-no-portal-do-discord", "title": "1. No portal do Discord", "level": 2, "tokens": 305, "summary": "Em cada app, aba Bot:"},
     {"anchor": "2-tokens", "title": "2. Tokens", "level": 2, "tokens": 86, "summary": "Os arquivos já existem (sudo deploy/preparar.sh os recria sem sobrescrever):"},
     {"anchor": "3-canais-cargos-e-o-seu-id", "title": "3. Canais, cargos e o seu ID", "level": 2, "tokens": 97, "summary": "sudo deploy/descobrir.sh reservo"},
     {"anchor": "4-subir-reservo-e-prepo", "title": "4. Subir RESERVO e PREPO", "level": 2, "tokens": 102, "summary": "Confira antes o FAQ. Com o \"sim\" do Hil:"},
-    {"anchor": "5-ligar-a-malice", "title": "5. Ligar a MALICE", "level": 2, "tokens": 253, "summary": "Com o \"sim\" do Hil, porque reinicia o container dela:"},
+    {"anchor": "5-ligar-a-malice", "title": "5. Ligar a MALICE", "level": 2, "tokens": 887, "summary": "Com o \"sim\" do Hil, porque reinicia o container dela:"},
     {"anchor": "roteiro-de-aceite", "title": "Roteiro de aceite", "level": 2, "tokens": 192, "summary": "Bot Teste Esperado"}
    ]
   },
@@ -229,6 +264,30 @@
    ]
   },
   {
+   "id": "reserva-em-dia-bots.licoes-discord",
+   "path": ".docs/licoes-discord.md",
+   "title": "Armadilhas dos bots no Discord e na MALICE",
+   "summary": "Problemas já vistos em produção com MALICE, PREPO e RESERVO no Discord, a causa e como resolver. Leia antes de diagnosticar bot mudo ou sem permissão.",
+   "kind": "guide",
+   "status": "stable",
+   "tags": [
+    "reserva-em-dia-bots",
+    "malice",
+    "discord",
+    "operacao"
+   ],
+   "parent": "reserva-em-dia-bots",
+   "children": [],
+   "updated": "2026-12-10",
+   "bytes": 1896,
+   "tokens": 542,
+   "sections": [
+    {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 36, "summary": "Aprendido ao colocar os três bots no ar (09 e 10/12/2026). Passo a passo de instalação está em deploy.md."},
+    {"anchor": "malice", "title": "MALICE", "level": 2, "tokens": 288, "summary": "Sintoma Causa e solução"},
+    {"anchor": "prepo-e-reservo", "title": "PREPO e RESERVO", "level": 2, "tokens": 96, "summary": "Sintoma Causa e solução"}
+   ]
+  },
+  {
    "id": "reserva-em-dia-bots.malice",
    "path": ".docs/prd-malice.md",
    "title": "PRD da MALICE no Discord",
@@ -242,13 +301,20 @@
    "parent": "reserva-em-dia-bots",
    "children": [],
    "updated": "2026-12-08",
-   "bytes": 2091,
-   "tokens": 598,
+   "bytes": 2674,
+   "tokens": 764,
    "sections": [
     {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 68, "summary": "A MALICE já roda no z-server-01 (Hermes, container malice-hermes). Aqui ela ganha o Discord, com a mesma"},
     {"anchor": "quem-usa", "title": "Quem usa", "level": 2, "tokens": 53, "summary": "Só o ID de usuário do Hil, em DM ou num canal privado definido na configuração."},
     {"anchor": "o-que-faz", "title": "O que faz", "level": 2, "tokens": 153, "summary": "RF Requisito"},
     {"anchor": "confirmação-para-o-servidor", "title": "Confirmação para o servidor", "level": 2, "tokens": 151, "summary": "Duas faixas, decisão do Hil:"},
+    {
+     "anchor": "treinamento-e-operação",
+     "title": "Treinamento e operação",
+     "level": 2,
+     "tokens": 167,
+     "summary": "A skill discord-reserva-em-dia (malice/skills/) ensina as ferramentas, o que pede botão e 12 casos de uso"
+    },
     {"anchor": "aceite", "title": "Aceite", "level": 2, "tokens": 78, "summary": "Mensagem de outra conta não recebe resposta nem executa nada."}
    ]
   },
@@ -329,8 +395,8 @@
    "parent": "reserva-em-dia-bots",
    "children": [],
    "updated": "2026-12-08",
-   "bytes": 2514,
-   "tokens": 719,
+   "bytes": 3559,
+   "tokens": 1017,
    "sections": [
     {
      "anchor": "contexto",
@@ -342,13 +408,62 @@
     {"anchor": "níveis", "title": "Níveis", "level": 2, "tokens": 95, "summary": "Nível Como é reconhecido Recebe"},
     {"anchor": "comandos", "title": "Comandos", "level": 2, "tokens": 254, "summary": "RF Comando O que faz"},
     {"anchor": "fontes", "title": "Fontes", "level": 2, "tokens": 84, "summary": "Base: prepo-faq.md, editável pela tela Conhecimento do cockpit; o bot relê sem reiniciar."},
+    {
+     "anchor": "temas-e-dicas-sem-llm",
+     "title": "Temas e dicas (sem LLM)",
+     "level": 2,
+     "tokens": 137,
+     "summary": "A menção e o /faq passam por: assunto sensível, emergência, tema, FAQ e \"não sei\". Os textos e termos vêm de"
+    },
+    {
+     "anchor": "recepção-de-quem-entra",
+     "title": "Recepção de quem entra",
+     "level": 2,
+     "tokens": 101,
+     "summary": "Quando alguém entra no servidor, o PREPO responde ao aviso de entrada do Discord (canal de sistema, hoje"
+    },
     {"anchor": "aceite", "title": "Aceite", "level": 2, "tokens": 84, "summary": "/conteudo negado a quem não tem cargo de membro."},
     {
      "anchor": "permissões-do-app-no-discord",
      "title": "Permissões do app no Discord",
      "level": 2,
-     "tokens": 40,
+     "tokens": 102,
      "summary": "View Channels, Send Messages, Embed Links, Read Message History. Sem permissões de moderação."
+    }
+   ]
+  },
+  {
+   "id": "reserva-em-dia-bots.prepo-respostas",
+   "path": ".docs/prepo-respostas.md",
+   "title": "Como o PREPO entende e responde (sem LLM)",
+   "summary": "Como o PREPO reconhece emergência, assunto sensível e temas por palavras, o que responde quando não entende, onde editar os textos e como testar.",
+   "kind": "guide",
+   "status": "stable",
+   "tags": [
+    "reserva-em-dia-bots",
+    "prepo",
+    "discord"
+   ],
+   "parent": "reserva-em-dia-bots",
+   "children": [],
+   "updated": "2026-12-10",
+   "bytes": 2161,
+   "tokens": 618,
+   "sections": [
+    {
+     "anchor": "contexto",
+     "title": "Contexto",
+     "level": 2,
+     "tokens": 84,
+     "summary": "O PREPO não usa inteligência artificial: reconhece palavras e responde textos prontos. Este documento é lido pelos"
+    },
+    {"anchor": "para-qualquer-pessoa", "title": "Para qualquer pessoa", "level": 2, "tokens": 190, "summary": "Marque o @PREPO (o usuário, não o cargo) e faça a pergunta. Ele só lê o que o marca."},
+    {
+     "anchor": "para-quem-mantém",
+     "title": "Para quem mantém",
+     "level": 2,
+     "tokens": 227,
+     "summary": "Texto ou termo: edite o temas.md. Vale na próxima pergunta, sem reiniciar. O cabeçalho dele explica as linhas"
     }
    ]
   },

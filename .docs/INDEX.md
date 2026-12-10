@@ -21,6 +21,8 @@ Mapa da documentação. Cada documento novo entra na tabela abaixo.
 | [prd-reservo.md](./prd-reservo.md) | RESERVO: moderação com confirmação. |
 | [prd-prepo.md](./prd-prepo.md) | PREPO: dúvidas, boas-vindas e edições. |
 | [prepo-faq.md](./prepo-faq.md) | Base de respostas do PREPO. |
+| [prepo-respostas.md](./prepo-respostas.md) | Como o PREPO entende e responde. |
+| [licoes-discord.md](./licoes-discord.md) | Armadilhas já vistas nos bots. |
 | [arquitetura.md](./arquitetura.md) | Como são feitos e implantados. |
 | [decisoes.md](./decisoes.md) | Decisões do Hil e pendências. |
 | [regras.md](./regras.md) | Limites dos bots e do trabalho. |

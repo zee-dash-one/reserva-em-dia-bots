@@ -22,7 +22,7 @@ consegue acioná-los. As respostas dos comandos aparecem só para quem digitou. 
 
 | Comando | O que faz |
 | --- | --- |
-| `/ajuda` | o que o PREPO faz |
+| `/ajuda` | o que o PREPO faz e como ele entende as perguntas |
 | `/comecar` | roteiro de quem acabou de chegar |
 | `/faq` · `/faq termo:preço` | lista os assuntos ou responde um |
 | `/planos` | planos e preços |

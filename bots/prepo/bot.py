@@ -21,6 +21,12 @@ RATE, WINDOW = 5, 60                       # respostas a menção por pessoa por
 SAFETY = ("O Reserva em Dia não é canal de alerta oficial. Alertas da Defesa Civil: envie seu CEP por SMS para 40199. "
           "Emergência: 199 (Defesa Civil) ou 193 (Bombeiros).")
 UNKNOWN = "Essa eu não sei. Veja os assuntos com `/faq` ou pergunte à moderação."
+# quando ele não entende, a pessoa não pode ficar sem saída
+LIFELINE = ("Se for emergência, aja com segurança e cautela: Bombeiros **193**, SAMU **192**, Defesa Civil **199**. "
+            "Se estiver difícil demais, o CVV atende no **188**.")
+HOW = ("Marque-me com a pergunta. Não sou uma IA: reconheço palavras, então posso não entender; tente de outro jeito. "
+       "Dou dicas e indico o capítulo que aprofunda. Assunto sensível eu respondo no privado. "
+       "Em emergência não espere por mim: 193, 192 ou 199.")
 MEMBER_PAGES = (("Boletim mensal", "/boletim/"), ("Histórico", "/historico/"), ("Mapa de riscos", "/mapa/"))
 
 
@@ -80,7 +86,7 @@ class Prepo(discord.Client):
 
     def ajuda_text(self) -> str:
         return ("Eu respondo dúvidas sobre o Reserva em Dia.\n`/comecar`, `/faq`, `/planos`, `/edicao`, "
-                "`/conteudo` (membros), `/meunivel`. Também dá para me marcar com uma pergunta.\n\n" + SAFETY)
+                "`/conteudo` (membros), `/meunivel`.\n\n" + HOW + "\n\n" + SAFETY)
 
     def comecar_text(self) -> str:
         return ("Bem-vindo ao Reserva em Dia.\n1. Leia as regras do servidor.\n"
@@ -101,7 +107,8 @@ class Prepo(discord.Client):
         if topic:
             return answer_of(topic)
         names = self.guide.names()
-        return UNKNOWN + (f"\nTambém sei dar dicas sobre: {', '.join(names)}." if names else "")
+        tips = f"\nTambém sei dar dicas sobre: {', '.join(names)}." if names else ""
+        return f"{UNKNOWN}{tips}\n{LIFELINE}"
 
     def planos_text(self) -> str:
         topic = self.base.get("Quanto custa a assinatura")

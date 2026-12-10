@@ -26,6 +26,9 @@ treinar() {
   { printf '\n## Comandos dos outros bots (você não os aciona; ensine ao Hil só em canal privado)\n\n'
     sed -n '/^## Lista de comandos/,$p' "$here/../.docs/comandos-bots.md"; } |
     inside sh -c 'cat >> "$HERMES_HOME/skills/discord-reserva-em-dia/SKILL.md"'
+  { printf '\n## Como o PREPO entende as pessoas (em canal público, só a parte "Para qualquer pessoa")\n\n'
+    sed -n '/^## Para qualquer pessoa/,$p' "$here/../.docs/prepo-respostas.md"; } |
+    inside sh -c 'cat >> "$HERMES_HOME/skills/discord-reserva-em-dia/SKILL.md"'
   inside /opt/hermes/.venv/bin/python - "$(cat "$here/../malice/soul-discord.md")" <<'PY'
 import os, re, sys
 path = os.path.join(os.environ["HERMES_HOME"], "SOUL.md")

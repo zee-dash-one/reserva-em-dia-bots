@@ -107,3 +107,10 @@ def test_context_picks_the_right_subject(question, expected):
 ])
 def test_emergencia_sempre_lembra_da_cautela(pergunta):
     assert ask(pergunta)[1].startswith("Em emergência, aja sempre com segurança e cautela.")
+
+
+def test_o_que_ele_nao_entende_sai_com_os_telefones_e_a_ajuda_explica_como_funciona():
+    from bots.prepo import bot
+    for numero in ("193", "192", "199", "188"):
+        assert numero in bot.LIFELINE
+    assert "reconheço palavras" in bot.HOW and "193" in bot.HOW

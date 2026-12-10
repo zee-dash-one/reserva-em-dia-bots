@@ -32,6 +32,7 @@ class Prepo:
     portal_api: str
     portal_site: str
     faq_path: str
+    themes_path: str
     token: str = field(repr=False)
 
 
@@ -76,4 +77,6 @@ def prepo(env: Mapping[str, str]) -> Prepo:
                  member_roles=v["MEMBER_ROLE_IDS"], editions_channel=int(channel) if channel else None,
                  portal_api=(env.get("PORTAL_API") or "https://reserva-em-dia-api.reserva-em-dia.workers.dev").rstrip("/"),
                  portal_site=(env.get("PORTAL_SITE") or "https://reserva-em-dia.pages.dev").rstrip("/"),
-                 faq_path=env.get("FAQ_PATH") or str(ROOT / ".docs" / "prepo-faq.md"))
+                 faq_path=env.get("FAQ_PATH") or str(ROOT / ".docs" / "prepo-faq.md"),
+                 themes_path=env.get("THEMES_PATH") or str(
+                     ROOT.parent / "custo-zero/produtos/reserva-em-dia/produto/prepo/temas.md"))

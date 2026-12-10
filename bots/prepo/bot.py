@@ -13,7 +13,7 @@ import discord
 from discord import app_commands
 from discord.ext import tasks
 
-from bots.prepo import faq, portal, watcher
+from bots.prepo import faq, portal, temas, watcher
 
 log = logging.getLogger("prepo")
 NOBODY = discord.AllowedMentions.none()
@@ -57,6 +57,7 @@ class Prepo(discord.Client):
         super().__init__(intents=discord.Intents(guilds=True, guild_messages=True), allowed_mentions=NOBODY)
         self.cfg, self.db = cfg, db
         self.base = faq.Base(cfg.faq_path)
+        self.guide = temas.Guide(cfg.themes_path)
         self.portal = portal.Portal(cfg.portal_api, cfg.portal_site)
         self.tree = app_commands.CommandTree(self)
         self._asked: dict = {}
@@ -89,8 +90,18 @@ class Prepo(discord.Client):
     def faq_text(self, termo: Optional[str]) -> str:
         if not termo:
             return "Assuntos:\n" + "\n".join(f"• {t.title}" for t in self.base.topics())
-        topic = self.base.search(termo)
-        return answer_of(topic) if topic else UNKNOWN
+        return self.answer(termo)
+
+    def answer(self, question: str) -> str:
+        """Sensível, emergência e tema primeiro; depois o FAQ; por fim, o que ele sabe."""
+        found = self.guide.answer(question)
+        if found:
+            return found[1]
+        topic = self.base.search(question)
+        if topic:
+            return answer_of(topic)
+        names = self.guide.names()
+        return UNKNOWN + (f"\nTambém sei dar dicas sobre: {', '.join(names)}." if names else "")
 
     def planos_text(self) -> str:
         topic = self.base.get("Quanto custa a assinatura")
@@ -153,13 +164,18 @@ class Prepo(discord.Client):
         if self.user not in message.mentions and all(m.id != self.user.id for m in message.mentions):
             return
         question = re.sub(r"<@!?[0-9]+>", " ", message.content or "").strip()
-        if self._throttled(message.author.id):
+        found = self.guide.answer(question)
+        kind = found[0] if found else None
+        # pedido de ajuda nunca cai no limite por minuto
+        if kind not in ("sensivel", "emergencia") and self._throttled(message.author.id):
             return
-        if question.startswith("/"):
-            text = self.typed_command(question)
-        else:
-            topic = self.base.search(question)
-            text = answer_of(topic) if topic else UNKNOWN
+        text = self.typed_command(question) if question.startswith("/") else self.answer(question)
+        if kind == "sensivel":
+            try:                                      # no privado, para não expor a pessoa no canal
+                await message.author.send(found[1][:1990], allowed_mentions=NOBODY)
+                text = "Te respondi no privado."
+            except discord.HTTPException:
+                text = found[1]
         try:
             await message.reply(text[:1990], mention_author=False, allowed_mentions=NOBODY)
         except discord.HTTPException:

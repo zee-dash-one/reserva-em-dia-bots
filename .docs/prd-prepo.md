@@ -47,6 +47,13 @@ Respostas a comandos são visíveis só para quem pediu. A resposta à menção 
 - Portal: API pública (`/api/edicoes`, `/api/capa`). Em 08/12/2026 ainda não há edição publicada.
 - Nunca inventa número, preço ou data; sem fonte, não responde.
 
+## Temas e dicas (sem LLM)
+
+A menção e o `/faq` passam por: assunto sensível, emergência, tema, FAQ e "não sei". Os textos e termos vêm de
+`custo-zero/produtos/reserva-em-dia/produto/prepo/temas.md` (fonte única, montada em `/temas`); o desenho está no
+roteiro do PREPO no `custo-zero`. Tema dá uma dica e o capítulo "em produção", sem preço nem link. Sensível e
+emergência não citam produto e ignoram o limite por minuto; o sensível vai por mensagem direta.
+
 ## Recepção de quem entra
 
 Quando alguém entra no servidor, o PREPO responde ao aviso de entrada do Discord (canal de sistema, hoje

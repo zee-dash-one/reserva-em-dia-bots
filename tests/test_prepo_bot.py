@@ -1,15 +1,17 @@
 import asyncio
+from pathlib import Path
 from types import SimpleNamespace as NS
 
 import pytest
 
 from bots.comum import config, store
 from bots.prepo import bot as b
-from bots.prepo import portal
+from bots.prepo import portal, temas
 from tests import fakes
 
 ENV = {"DISCORD_TOKEN": "t", "DISCORD_GUILD_ID": "1", "DATA_DIR": "/tmp", "MEMBER_ROLE_IDS": "50,51",
        "EDITIONS_CHANNEL_ID": "60"}
+THEMES = Path(__file__).resolve().parents[2] / "custo-zero/produtos/reserva-em-dia/produto/prepo/temas.md"
 VISITOR = fakes.member(7)
 MEMBER = fakes.member(8, [51])
 
@@ -184,3 +186,62 @@ def test_faq_term_suggests_the_subjects(setup):
     every = [c.value for c in setup.bot.suggest_topics("")]
     assert "Quanto custa a assinatura" in every and len(every) <= 25
     assert [c.value for c in setup.bot.suggest_topics("CUSTA")] == ["Quanto custa a assinatura"]
+
+
+def said_to(setup, text, *, dm_open=True, uid=500):
+    """Menção ao PREPO: devolve (respostas no canal, mensagens diretas)."""
+    public, private = [], []
+
+    async def reply(content, **kw):
+        public.append(content)
+
+    async def send(content, **kw):
+        if not dm_open:
+            raise b.discord.HTTPException(NS(status=403, reason="Forbidden"), "dm fechada")
+        private.append(content)
+
+    me = NS(id=999)
+    setup.bot._connection.user = me
+    message = NS(type=b.discord.MessageType.default, author=NS(id=uid, bot=False, send=send), guild=setup.guild,
+                 channel=setup.channel, mentions=[me], content=f"<@999> {text}", reply=reply)
+    run(setup.bot.on_message(message))
+    return public, private
+
+
+def with_themes(setup):
+    if not THEMES.exists():
+        pytest.skip("custo-zero não está ao lado deste repositório")
+    setup.bot.guide = temas.Guide(THEMES)
+
+
+def test_a_themed_question_gets_tip_and_chapter_in_the_channel(setup):
+    with_themes(setup)
+    public, private = said_to(setup, "o que faço se alagar minha rua?")
+    assert "capítulos 5" in public[0] and private == []
+
+
+def test_sensitive_goes_by_direct_message_without_exposing_the_person(setup):
+    with_themes(setup)
+    public, private = said_to(setup, "não aguento mais")
+    assert "188" in private[0] and public == ["Te respondi no privado."]
+
+
+def test_sensitive_answers_in_the_channel_when_dm_is_closed(setup):
+    with_themes(setup)
+    public, _ = said_to(setup, "penso em suicídio", dm_open=False)
+    assert "188" in public[0]
+
+
+def test_help_is_never_dropped_by_the_rate_limit(setup):
+    with_themes(setup)
+    for _ in range(b.RATE + 1):
+        said_to(setup, "bom dia")
+    public, _ = said_to(setup, "a água está entrando em casa")
+    assert "193" in public[0]
+
+
+def test_unknown_lists_the_themes_and_faq_command_uses_them(setup):
+    with_themes(setup)
+    public, _ = said_to(setup, "qual a capital da França?", uid=501)
+    assert "Alagamento" in public[0] and "Golpe" in public[0]
+    assert "capítulo 9" in setup.bot.faq_text("fiquei sem luz")

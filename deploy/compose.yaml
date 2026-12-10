@@ -28,8 +28,9 @@ services:
     <<: *bot
     command: ["python", "-m", "bots.prepo"]
     env_file: [/etc/reserva-bots/prepo.env]
-    environment: {DATA_DIR: /data, FAQ_PATH: /faq/prepo-faq.md}
+    environment: {DATA_DIR: /data, FAQ_PATH: /faq/prepo-faq.md, THEMES_PATH: /temas/temas.md}
     # a pasta .docs é só do grupo zdev: sem este grupo o bot não lê o FAQ (PermissionError ao responder)
     group_add: ["1002"]
     # a pasta inteira, não o arquivo: o cockpit grava por troca de arquivo e o bot precisa ver o novo
-    volumes: [/opt/data/reserva-bots/prepo:/data, ../.docs:/faq:ro]
+    # temas e textos têm uma fonte só, no custo-zero; só a pasta deles é montada
+    volumes: [/opt/data/reserva-bots/prepo:/data, ../.docs:/faq:ro, ../../custo-zero/produtos/reserva-em-dia/produto/prepo:/temas:ro]

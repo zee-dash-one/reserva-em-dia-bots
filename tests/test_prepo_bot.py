@@ -176,3 +176,11 @@ def test_slash_commands_typed_after_a_mention_still_answer(setup):
     assert typed(setup, "/faq").startswith("Assuntos:")
     assert "portal" in typed(setup, "/planos").lower() or "http" in typed(setup, "/planos")
     assert "menu" in typed(setup, "/conteudo")          # conteúdo de membro nunca sai em resposta pública
+
+
+def test_faq_term_suggests_the_subjects(setup):
+    cmd = setup.bot.tree.get_command("faq", guild=b.discord.Object(id=1))
+    assert cmd._params["termo"].autocomplete
+    every = [c.value for c in setup.bot.suggest_topics("")]
+    assert "Quanto custa a assinatura" in every and len(every) <= 25
+    assert [c.value for c in setup.bot.suggest_topics("CUSTA")] == ["Quanto custa a assinatura"]

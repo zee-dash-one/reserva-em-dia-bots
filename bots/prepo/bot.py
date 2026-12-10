@@ -110,6 +110,11 @@ class Prepo(discord.Client):
     async def cmd_comecar(self, i):
         await self.say(i, self.comecar_text())
 
+    def suggest_topics(self, typed: str) -> list:
+        wanted = typed.strip().lower()
+        titles = [t.title for t in self.base.topics() if wanted in t.title.lower()]
+        return [app_commands.Choice(name=t[:100], value=t[:100]) for t in titles[:25]]
+
     async def cmd_faq(self, i, termo: Optional[str]):
         await self.say(i, self.faq_text(termo))
 
@@ -207,6 +212,10 @@ def register(bot: Prepo) -> None:
     @bot.tree.command(name="faq", description="Perguntas frequentes", guild=guild)
     async def faq_command(i: discord.Interaction, termo: Optional[str] = None):
         await bot.cmd_faq(i, termo)
+
+    @faq_command.autocomplete("termo")
+    async def faq_subjects(i: discord.Interaction, typed: str):
+        return bot.suggest_topics(typed)
 
     @bot.tree.error
     async def failed(i: discord.Interaction, error: app_commands.AppCommandError):

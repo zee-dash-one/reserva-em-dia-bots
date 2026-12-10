@@ -267,6 +267,20 @@ class Reservo(discord.Client):
                            {"channel": channel.id, "ids": [m.id for m in chosen], "lines": lines})
 
 
+# sugestões do campo `motivo`; o texto livre continua valendo
+REASONS = ("spam", "propaganda sem autorização", "ofensa ou desrespeito", "assunto fora do tema",
+           "golpe ou link suspeito", "desinformação", "engano")
+
+
+def suggest_reasons(typed: str) -> list:
+    wanted = typed.strip().lower()
+    return [app_commands.Choice(name=x, value=x) for x in REASONS if wanted in x]
+
+
+async def reason_autocomplete(i: discord.Interaction, typed: str):
+    return suggest_reasons(typed)
+
+
 def register(bot: Reservo) -> None:
     guild = discord.Object(id=bot.cfg.guild)
     command = lambda name, description: bot.tree.command(name=name, description=description, guild=guild)
@@ -327,6 +341,9 @@ def register(bot: Reservo) -> None:
         kinds = "\n".join(f"{r.LABELS[k]}: {n}" for k, n in sorted(data["por_tipo"].items())) or "Nenhuma ação."
         mods = "\n".join(f"<@{m}>: {n}" for m, n in sorted(data["por_moderador"].items(), key=lambda x: -x[1]))
         await bot.say(i, f"Últimas ações ({periodo.name})\n{kinds}\n\n{mods}".strip()[:1990])
+
+    for cmd in (avisar, silenciar, limpar, expulsar, banir, desfazer):
+        cmd.autocomplete("motivo")(reason_autocomplete)
 
     @command("ajuda", "Comandos do RESERVO e quem confirma o quê")
     async def ajuda(i: discord.Interaction):

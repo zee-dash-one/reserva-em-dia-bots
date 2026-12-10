@@ -154,3 +154,25 @@ def test_no_tour_for_bots_or_other_servers(setup):
     run(setup.bot.on_message(joined(setup, bot=True)))
     run(setup.bot.on_message(joined(setup, guild=fakes.Guild(2, []))))
     assert setup.channel.sent == []
+
+
+def typed(setup, text):
+    """`@PREPO /algo` digitado como mensagem: o Discord não trata como comando de barra."""
+    said = []
+
+    async def reply(content, **kw):
+        said.append(content)
+
+    me = NS(id=999)
+    setup.bot._connection.user = me
+    message = NS(type=b.discord.MessageType.default, author=NS(id=len(text) + 100, bot=False), guild=setup.guild,
+                 channel=setup.channel, mentions=[me], content=f"<@999> {text}", reply=reply)
+    run(setup.bot.on_message(message))
+    return said[0]
+
+
+def test_slash_commands_typed_after_a_mention_still_answer(setup):
+    assert "/comecar" in typed(setup, "/ajuda") and "40199" in typed(setup, " /comecar")
+    assert typed(setup, "/faq").startswith("Assuntos:")
+    assert "portal" in typed(setup, "/planos").lower() or "http" in typed(setup, "/planos")
+    assert "menu" in typed(setup, "/conteudo")          # conteúdo de membro nunca sai em resposta pública

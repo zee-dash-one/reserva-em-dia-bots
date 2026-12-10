@@ -77,25 +77,44 @@ class Prepo(discord.Client):
         send = interaction.followup.send if interaction.response.is_done() else interaction.response.send_message
         await send(text[:1990], ephemeral=True, allowed_mentions=NOBODY)
 
+    def ajuda_text(self) -> str:
+        return ("Eu respondo dúvidas sobre o Reserva em Dia.\n`/comecar`, `/faq`, `/planos`, `/edicao`, "
+                "`/conteudo` (membros), `/meunivel`. Também dá para me marcar com uma pergunta.\n\n" + SAFETY)
+
+    def comecar_text(self) -> str:
+        return ("Bem-vindo ao Reserva em Dia.\n1. Leia as regras do servidor.\n"
+                f"2. Faça o quiz e use a calculadora em {self.cfg.portal_site}\n"
+                "3. Tire dúvidas com `/faq` ou me marcando.\n4. Veja os planos com `/planos`.\n\n" + SAFETY)
+
+    def faq_text(self, termo: Optional[str]) -> str:
+        if not termo:
+            return "Assuntos:\n" + "\n".join(f"• {t.title}" for t in self.base.topics())
+        topic = self.base.search(termo)
+        return answer_of(topic) if topic else UNKNOWN
+
+    def planos_text(self) -> str:
+        topic = self.base.get("Quanto custa a assinatura")
+        return f"{answer_of(topic) if topic else 'Os planos estão no portal.'}\n{self.cfg.portal_site}"
+
+    def typed_command(self, line: str) -> str:
+        """`@PREPO /faq` digitado como texto. A resposta é pública: o que é pessoal ou de membro fica no menu."""
+        name, _, rest = line[1:].partition(" ")
+        answers = {"ajuda": self.ajuda_text, "comecar": self.comecar_text, "planos": self.planos_text,
+                   "faq": lambda: self.faq_text(rest.strip() or None)}
+        known = answers.get(name.lower())
+        return known() if known else "Esse comando só funciona pelo menu: digite `/` e escolha na lista."
+
     async def cmd_ajuda(self, i):
-        await self.say(i, "Eu respondo dúvidas sobre o Reserva em Dia.\n`/comecar`, `/faq`, `/planos`, `/edicao`, "
-                          "`/conteudo` (membros), `/meunivel`. Também dá para me marcar com uma pergunta.\n\n" + SAFETY)
+        await self.say(i, self.ajuda_text())
 
     async def cmd_comecar(self, i):
-        await self.say(i, "Bem-vindo ao Reserva em Dia.\n1. Leia as regras do servidor.\n"
-                          f"2. Faça o quiz e use a calculadora em {self.cfg.portal_site}\n"
-                          "3. Tire dúvidas com `/faq` ou me marcando.\n4. Veja os planos com `/planos`.\n\n" + SAFETY)
+        await self.say(i, self.comecar_text())
 
     async def cmd_faq(self, i, termo: Optional[str]):
-        if not termo:
-            return await self.say(i, "Assuntos:\n" + "\n".join(f"• {t.title}" for t in self.base.topics()))
-        topic = self.base.search(termo)
-        await self.say(i, answer_of(topic) if topic else UNKNOWN)
+        await self.say(i, self.faq_text(termo))
 
     async def cmd_planos(self, i):
-        topic = self.base.get("Quanto custa a assinatura")
-        text = answer_of(topic) if topic else "Os planos estão no portal."
-        await self.say(i, f"{text}\n{self.cfg.portal_site}")
+        await self.say(i, self.planos_text())
 
     async def cmd_edicao(self, i):
         await i.response.defer(ephemeral=True)
@@ -131,9 +150,13 @@ class Prepo(discord.Client):
         question = re.sub(r"<@!?[0-9]+>", " ", message.content or "").strip()
         if self._throttled(message.author.id):
             return
-        topic = self.base.search(question)
+        if question.startswith("/"):
+            text = self.typed_command(question)
+        else:
+            topic = self.base.search(question)
+            text = answer_of(topic) if topic else UNKNOWN
         try:
-            await message.reply(answer_of(topic) if topic else UNKNOWN, mention_author=False, allowed_mentions=NOBODY)
+            await message.reply(text[:1990], mention_author=False, allowed_mentions=NOBODY)
         except discord.HTTPException:
             log.warning("sem permissão para responder no canal")
 

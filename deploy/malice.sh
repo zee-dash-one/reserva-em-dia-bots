@@ -19,6 +19,9 @@ inside() { docker exec -i -u hermes -w /opt/hermes -e HERMES_HOME="$home" -e PYT
 treinar() {
   tar -C "$here/../malice/skills" --exclude=__pycache__ -cf - discord-reserva-em-dia |
     inside sh -c 'mkdir -p "$HERMES_HOME/skills" && rm -rf "$HERMES_HOME/skills/discord-reserva-em-dia" && tar -C "$HERMES_HOME/skills" -xf -'
+  # o texto do projeto tem uma fonte só (o FAQ do PREPO): é anexado à skill na hora de instalar, não copiado no repo
+  { printf '\n## O projeto (FAQ oficial)\n\n'; sed -n '/^## O que é o Reserva em Dia/,$p' "$here/../.docs/prepo-faq.md"; } |
+    inside sh -c 'cat >> "$HERMES_HOME/skills/discord-reserva-em-dia/SKILL.md"'
   inside /opt/hermes/.venv/bin/python - "$(cat "$here/../malice/soul-discord.md")" <<'PY'
 import os, re, sys
 path = os.path.join(os.environ["HERMES_HOME"], "SOUL.md")

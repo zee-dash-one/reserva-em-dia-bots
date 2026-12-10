@@ -129,7 +129,13 @@ class Tools:
                          {"content": _text(a.get("texto"), 2000), "allowed_mentions": {"parse": parse}})
 
     def publicar(self, a):
-        return self._post(a, [])
+        if not a.get("mencionar"):
+            return self._post(a, [])
+        self._server()
+        who = _id(a["mencionar"])
+        return self.rest("POST", f"/channels/{_id(a.get('canal'))}/messages",
+                         {"content": _text(f"<@{who}> {a.get('texto') or ''}", 2000),
+                          "allowed_mentions": {"parse": [], "users": [who]}})
 
     def publicar_para_todos(self, a):
         return self._post(a, ["everyone"])
@@ -161,7 +167,8 @@ SPECS = {
     "criar_cargo": ("Cria um cargo sem nenhuma permissão.", {"nome": S}, ["nome"]),
     "ajustar_canal": ("Muda nome, tópico ou categoria de um canal.",
                       {"canal": S, "nome": S, "topico": S, "categoria": S}, ["canal"]),
-    "publicar": ("Publica uma mensagem num canal, sem mencionar ninguém.", {"canal": S, "texto": S}, ["canal", "texto"]),
+    "publicar": ("Publica uma mensagem num canal. Só marca alguém se vier em mencionar (ID do membro).",
+                 {"canal": S, "texto": S, "mencionar": S}, ["canal", "texto"]),
     "publicar_para_todos": ("Publica mencionando @everyone. Pede aprovação.", {"canal": S, "texto": S}, ["canal", "texto"]),
     "permissao_canal": ("Define o que um cargo pode num canal. Pede aprovação.",
                         {"canal": S, "cargo": S, "permitir": LIST, "negar": LIST}, ["canal", "cargo"]),

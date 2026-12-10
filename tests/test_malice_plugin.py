@@ -124,6 +124,13 @@ def test_posting_never_pings_unless_it_is_the_gated_tool():
     assert rest.calls[-1][2]["allowed_mentions"] == {"parse": ["everyone"]}
 
 
+def test_posting_can_mention_only_the_one_member_asked_for():
+    t, rest = tools()
+    t.publicar({"canal": "8", "texto": "oi @everyone", "mencionar": "55"})
+    body = rest.calls[-1][2]
+    assert body["content"] == "<@55> oi @everyone" and body["allowed_mentions"] == {"parse": [], "users": ["55"]}
+
+
 def test_channel_permissions_never_include_administration():
     t, rest = tools()
     t.permissao_canal({"canal": "8", "cargo": "42", "permitir": ["ver", "enviar"], "negar": []})

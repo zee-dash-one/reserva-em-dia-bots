@@ -116,6 +116,11 @@ docker exec -u hermes -e HERMES_HOME=/opt/data malice-hermes /opt/hermes/.venv/b
 sudo systemctl restart malice-discord-gateway
 ```
 
+**Resposta no canal:** `discord.auto_thread` fica `false` na config dela; ligado, cada pedido vira um tópico. Sem
+tópico, em canal comum toda mensagem precisa marcar a MALICE (o **usuário**, não o cargo de mesmo nome).
+
+O `--treinar` também anexa o FAQ (`.docs/prepo-faq.md`) à skill instalada. Mudou o FAQ, rode `--treinar` de novo.
+
 O `/sethome` define o canal "casa" dela, e o script passa a restringir as respostas a esse canal: só use se for isso que quer.
 Backups do `config.yaml` ficam em `/opt/data/config.yaml.antes-*`, dentro do container.
 

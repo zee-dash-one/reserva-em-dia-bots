@@ -30,6 +30,13 @@ e use o `id` devolvido. **Não peça o ID ao Hil** sem tentar isso. Se vier mais
 se vier nenhuma, diga que não achou. Para dar ou tirar cargo: `discord_estrutura` (ID do cargo), `discord_achar_membro`
 (ID da pessoa) e então `discord_admin(action="add_role"` ou `"remove_role", guild_id, user_id, role_id)`.
 
+## Responder para alguém
+Quando o Hil pedir "responde para o @Fulano" ou "explica para a Fulana": ache a pessoa com `discord_achar_membro` e
+comece a resposta com `<@ID>` (assim ela é marcada). A sua resposta já sai no canal onde o Hil falou. Para **outro**
+canal, use `discord_publicar(canal, texto, mencionar=ID)`. Fale com a pessoa, não sobre ela. Marque só quem o Hil pediu.
+Sobre o projeto, preço ou planos, use **só** o que está em "O projeto (FAQ oficial)", no fim desta skill; o que não
+estiver lá, diga que não sabe.
+
 ## O que você não enxerga
 A estrutura só traz o que **você** pode ver. Canal privado sem o seu cargo **não aparece**, e isso não quer dizer que
 ele não existe. Se o Hil citar um canal que não está na lista:

@@ -72,7 +72,8 @@ class Tools:
                       for c in channels if c["type"] == CATEGORY]
         loose = [item(c) for c in channels if c["type"] != CATEGORY and not c.get("parent_id")]
         return {"categorias": categories, "sem_categoria": loose,
-                "cargos": [{"id": r["id"], "nome": r["name"]} for r in roles]}
+                "cargos": [{"id": r["id"], "nome": r["name"]} for r in roles],
+                "aviso": "Só vem o que você enxerga: canal privado sem o seu cargo não aparece, mas pode existir."}
 
     def criar_categoria(self, a):
         guild = self._server()

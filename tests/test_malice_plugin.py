@@ -90,6 +90,8 @@ def test_structure_groups_channels_under_categories():
     t, _ = tools()
     out = t.estrutura({})
     assert out["categorias"][0]["nome"] == "Geral" and out["categorias"][0]["canais"][0]["id"] == "8"
+    # sem o aviso ela conclui que um canal privado fora do alcance dela não existe
+    assert "não aparece" in out["aviso"]
 
 
 def test_creating_is_restricted_by_default():

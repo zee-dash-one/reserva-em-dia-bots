@@ -37,6 +37,9 @@ class SkillDiscord(unittest.TestCase):
             else:
                 self.assertIsNotNone(re.search(rf"`discord_{name}`", com_botao), f"discord_{name} pede botão e a skill não avisa")
 
+    def test_canal_que_nao_aparece_nao_e_canal_que_nao_existe(self):
+        self.assertIn("Nunca** diga que não existe", SKILL)
+
     def test_regras_de_resposta(self):
         for frase in ("raciocínio", "áudio", "discord_estrutura", "administrador"):
             self.assertIn(frase, SKILL)

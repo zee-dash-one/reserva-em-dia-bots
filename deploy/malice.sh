@@ -22,6 +22,10 @@ treinar() {
   # o texto do projeto tem uma fonte só (o FAQ do PREPO): é anexado à skill na hora de instalar, não copiado no repo
   { printf '\n## O projeto (FAQ oficial)\n\n'; sed -n '/^## O que é o Reserva em Dia/,$p' "$here/../.docs/prepo-faq.md"; } |
     inside sh -c 'cat >> "$HERMES_HOME/skills/discord-reserva-em-dia/SKILL.md"'
+  # comandos dos outros bots, para ela saber orientar (também com fonte única no .docs)
+  { printf '\n## Comandos dos outros bots (você não os aciona; ensine ao Hil só em canal privado)\n\n'
+    sed -n '/^## Lista de comandos/,$p' "$here/../.docs/comandos-bots.md"; } |
+    inside sh -c 'cat >> "$HERMES_HOME/skills/discord-reserva-em-dia/SKILL.md"'
   inside /opt/hermes/.venv/bin/python - "$(cat "$here/../malice/soul-discord.md")" <<'PY'
 import os, re, sys
 path = os.path.join(os.environ["HERMES_HOME"], "SOUL.md")

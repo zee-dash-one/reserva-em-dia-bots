@@ -40,6 +40,9 @@ class SkillDiscord(unittest.TestCase):
     def test_canal_que_nao_aparece_nao_e_canal_que_nao_existe(self):
         self.assertIn("Nunca** diga que não existe", SKILL)
 
+    def test_canal_publico_nao_recebe_detalhe_interno(self):
+        self.assertIn("Trate **todo canal como público**", SKILL)
+
     def test_regras_de_resposta(self):
         for frase in ("raciocínio", "áudio", "discord_estrutura", "administrador"):
             self.assertIn(frase, SKILL)

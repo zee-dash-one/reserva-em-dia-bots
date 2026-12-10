@@ -42,6 +42,14 @@ Duas faixas, decisão do Hil:
 A regra vale pela origem da conversa (Discord), não pela frase pedida. Nos outros usos dela (cockpit, terminal)
 nada muda, exceto que mudanças no Discord ficam bloqueadas fora de uma conversa no próprio Discord.
 
+## Treinamento e operação
+
+- A skill `discord-reserva-em-dia` (`malice/skills/`) ensina as ferramentas, o que pede botão e 12 casos de uso
+  (estrutura, canal privado, cargo, permissões, regras e boas-vindas, anúncio, membros, resumo de canal).
+- Um bloco no `SOUL.md` dela manda ler a skill e começar por `discord_estrutura`. `deploy/malice.sh --treinar` reinstala os dois.
+- Respostas no Discord: curtas, sem "Reasoning" e sem áudio.
+- O gateway que mantém o Discord conectado roda como serviço do host (`malice-discord-gateway`), porque o container não o sobe sozinho.
+
 ## Aceite
 
 - Mensagem de outra conta não recebe resposta nem executa nada.

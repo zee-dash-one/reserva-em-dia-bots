@@ -105,6 +105,20 @@ sudo deploy/malice.sh --treinar
 No `config.yaml` dela, `display.show_reasoning` e `voice.auto_tts` ficam **desligados**: ligados, ela manda o
 "Reasoning" e áudio no Discord.
 
+**Ferramentas por plataforma:** no Hermes cada plataforma tem seus conjuntos de ferramentas. Para o Discord ficam
+**ligados** `discord` (ler mensagens, buscar membros, abrir tópico), `discord_admin` (listar canais e cargos, fixar,
+dar e tirar cargo) e o plugin `reserva_discord` (criar canal, categoria e cargo, publicar, permissões). Sem os dois
+primeiros ela responde "não tenho acesso à API do Discord". Conferir e religar:
+
+```bash
+docker exec -u hermes -e HERMES_HOME=/opt/data malice-hermes /opt/hermes/.venv/bin/hermes tools list --platform discord
+docker exec -u hermes -e HERMES_HOME=/opt/data malice-hermes /opt/hermes/.venv/bin/hermes tools enable discord discord_admin --platform discord
+sudo systemctl restart malice-discord-gateway
+```
+
+O `/sethome` define o canal "casa" dela, e o script passa a restringir as respostas a esse canal: só use se for isso que quer.
+Backups do `config.yaml` ficam em `/opt/data/config.yaml.antes-*`, dentro do container.
+
 Depois do reinício, confira se o Discord conectou:
 
 ```bash

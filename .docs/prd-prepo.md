@@ -70,3 +70,5 @@ funcionar: avisos de entrada ligados no servidor e o cargo PREPO com "Enviar men
 ## Permissões do app no Discord
 
 `View Channels`, `Send Messages`, `Embed Links`, `Read Message History`. Sem permissões de moderação.
+
+**Suíte de cenários:** `deploy/prepo-cenarios.sh` roda as frases de `tests/prepo_cenarios.py` dentro do PREPO que está no ar, sem postar no Discord. Frase que errar entra na suíte antes do ajuste no `temas.md`.

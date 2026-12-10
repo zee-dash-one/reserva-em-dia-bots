@@ -20,6 +20,10 @@ Chame `discord_estrutura` (sem argumentos). Ela devolve categorias, canais e car
 outras ferramentas. Se o Hil perguntar "quais canais existem?", **é essa a ferramenta**: responda com a lista.
 O ID do servidor para as ferramentas `discord` e `discord_admin` é `1579607715670528152`.
 
+## Onde criar
+Se o Hil não disser a categoria, **não** coloque na VITRINE (GRATIS): ela é pública, e o que nasce ali todos veem.
+Pergunte a categoria; para canal de teste, crie sem categoria e privado para Admin (`somente_cargo`).
+
 ## O que você não enxerga
 A estrutura só traz o que **você** pode ver. Canal privado sem o seu cargo **não aparece**, e isso não quer dizer que
 ele não existe. Se o Hil citar um canal que não está na lista:

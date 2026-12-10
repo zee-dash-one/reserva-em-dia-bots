@@ -47,6 +47,12 @@ Respostas a comandos são visíveis só para quem pediu. A resposta à menção 
 - Portal: API pública (`/api/edicoes`, `/api/capa`). Em 08/12/2026 ainda não há edição publicada.
 - Nunca inventa número, preço ou data; sem fonte, não responde.
 
+## Recepção de quem entra
+
+Quando alguém entra no servidor, o PREPO responde ao aviso de entrada do Discord (canal de sistema, hoje
+`#boas-vindas`) com um tour curto, marcando só essa pessoa. Não usa a permissão de ler a lista de membros. Para
+funcionar: avisos de entrada ligados no servidor e o cargo PREPO com "Enviar mensagens" nesse canal.
+
 ## Aceite
 
 - `/conteudo` negado a quem não tem cargo de membro.

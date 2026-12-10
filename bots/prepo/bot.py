@@ -37,6 +37,21 @@ def edition_text(edition) -> str:
     return f"**Edição {edition.number}** ({date})\n{titles}\n{edition.link}"[:1900]
 
 
+def tour(newcomer, guild) -> str:
+    """Recepção de quem acabou de entrar: curta, só com o que está no FAQ."""
+    def channel(name):
+        found = discord.utils.get(getattr(guild, "text_channels", []), name=name)
+        return found.mention if found else f"#{name}"
+
+    return (f"Bem-vindo, {newcomer.mention}! Aqui é o Reserva em Dia. Um tour rápido:\n"
+            f"• {channel('regras')}: leia primeiro\n"
+            f"• {channel('como-funciona')}: o que fazemos\n"
+            f"• {channel('noticias-semanais')}: a edição da semana\n"
+            f"• {channel('seja-assinante')}: os planos\n"
+            "Dúvida? Use `/comecar` ou `/faq`, ou me marque.\n"
+            "Não somos canal de alerta oficial: Defesa Civil 199 (CEP por SMS para 40199).")
+
+
 class Prepo(discord.Client):
     def __init__(self, cfg, db):
         super().__init__(intents=discord.Intents(guilds=True, guild_messages=True), allowed_mentions=NOBODY)
@@ -109,6 +124,8 @@ class Prepo(discord.Client):
     async def on_message(self, message):
         if message.author.bot or message.guild is None or message.guild.id != self.cfg.guild:
             return
+        if getattr(message, "type", None) is discord.MessageType.new_member:
+            return await self.welcome(message)
         if self.user not in message.mentions and all(m.id != self.user.id for m in message.mentions):
             return
         question = re.sub(r"<@!?[0-9]+>", " ", message.content or "").strip()
@@ -119,6 +136,15 @@ class Prepo(discord.Client):
             await message.reply(answer_of(topic) if topic else UNKNOWN, mention_author=False, allowed_mentions=NOBODY)
         except discord.HTTPException:
             log.warning("sem permissão para responder no canal")
+
+    async def welcome(self, message):
+        # responde ao aviso de entrada do próprio Discord: não precisa da permissão de ler a lista de membros
+        try:
+            await message.channel.send(tour(message.author, message.guild),
+                                       allowed_mentions=discord.AllowedMentions(users=[message.author],
+                                                                                everyone=False, roles=False))
+        except discord.HTTPException:
+            log.warning("sem permissão para dar as boas-vindas no canal")
 
     async def post_edition(self, edition):
         channel = self.get_channel(self.cfg.editions_channel)

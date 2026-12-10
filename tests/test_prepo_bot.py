@@ -129,3 +129,28 @@ def test_startup_syncs_commands_and_starts_the_edition_watcher(setup, monkeypatc
 
     run(go())
     assert synced == [1] and looks == [setup.bot.post_edition]
+
+
+def joined(setup, *, bot=False, guild=None, kind=None):
+    """A mensagem de sistema "Fulano entrou", como o Discord a entrega."""
+    channel = setup.channel
+    setup.guild.text_channels = [NS(name="regras", mention="<#2>"), NS(name="como-funciona", mention="<#3>")]
+    author = NS(id=77, bot=bot, mention="<@77>")
+    return NS(type=kind or b.discord.MessageType.new_member, author=author, guild=guild or setup.guild,
+              channel=channel, mentions=[], content="")
+
+
+def test_newcomer_gets_a_short_tour_that_pings_only_them(setup):
+    run(setup.bot.on_message(joined(setup)))
+    (sent,) = setup.channel.sent
+    text = sent["content"]
+    assert text.startswith("Bem-vindo, <@77>") and "<#2>" in text and "<#3>" in text
+    assert "#seja-assinante" in text            # canal que não achou vira texto, sem quebrar
+    assert "40199" in text and "/comecar" in text and len(text) < 700
+    assert sent["allowed_mentions"].users and not sent["allowed_mentions"].everyone
+
+
+def test_no_tour_for_bots_or_other_servers(setup):
+    run(setup.bot.on_message(joined(setup, bot=True)))
+    run(setup.bot.on_message(joined(setup, guild=fakes.Guild(2, []))))
+    assert setup.channel.sent == []

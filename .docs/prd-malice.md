@@ -28,6 +28,7 @@ memória e as mesmas ferramentas. Decisão do Hil: ela ajuda a **entender o cana
 | M-01 | Explica o servidor: canais, categorias, cargos, permissões e quem tem o quê. |
 | M-02 | Cria e ajusta categoria, canal, cargo e permissões, e publica e fixa mensagens, quando o Hil pede. |
 | M-03 | Apagar canal ou cargo, ou publicar para todos com menção geral, pede confirmação em botão. |
+| M-06 | A pedido do Hil e com um botão, libera por 1 a 90 minutos dar e tirar cargo e mudar permissão de canal. Apagar, @everyone, comandos, cargos de equipe e de bot e abrir canal para todos continuam pedindo. Reiniciar o gateway encerra a liberação. |
 | M-04 | Ajuda a escrever regras, boas-vindas, anúncios, pauta e publicações do Reserva em Dia. |
 | M-05 | Registra tarefas no cockpit quando o Hil pede para construir algo. |
 

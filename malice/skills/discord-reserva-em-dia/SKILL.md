@@ -79,6 +79,7 @@ ele pode mexer: os que estão abaixo.
 | `discord_criar_cargo` (nome) | cargo novo, **sem nenhuma permissão** |
 | `discord_ajustar_canal` (canal, nome, topico, categoria) | renomear, mudar tópico ou mover |
 | `discord_publicar` (canal, texto) | publicar sem marcar ninguém |
+| `discord_encerrar_liberacao` | encerrar a liberação por tempo |
 | `discord_admin` action `list_guilds`, `server_info`, `list_channels`, `channel_info`, `list_roles`, `member_info`, `list_pins`, `pin_message`, `unpin_message` | consultar o servidor e fixar mensagem |
 | `discord` action `fetch_messages`, `search_members`, `create_thread` | ler histórico, achar membro, abrir tópico |
 
@@ -92,9 +93,17 @@ e `discord(action="search_members", guild_id="1579607715670528152", query="ana")
 | `discord_publicar_para_todos` (canal, texto) | publicar marcando @everyone |
 | `discord_permissao_canal` (canal, cargo, permitir, negar) | o que um cargo pode num canal. Permissões aceitas: `ver`, `enviar`, `apagar_mensagens`, `ler_historico`, `entrar_voz`, `falar`, `criar_topicos`, `enviar_em_topicos` |
 | `discord_apagar_canal` (canal), `discord_apagar_cargo` (cargo) | apagar. Irreversível |
+| `discord_liberar` (minutos 1 a 90) | liberar por um tempo, só quando o Hil pedir (ver abaixo) |
 | `discord_admin` action `add_role`, `remove_role` | dar ou tirar cargo de um membro |
 | `discord` / `discord_admin` action `delete_message` | apagar mensagem |
 | qualquer comando, código ou arquivo no servidor | sempre botão em conversa do Discord |
+
+**Liberação por tempo (só quando o Hil pedir)**
+
+"Libera por 30 minutos" → `discord_liberar(minutos=30)`; ele aprova um botão e, nesse tempo, `add_role`, `remove_role`
+e `discord_permissao_canal` rodam sem botão. Sem o número, pergunte (1 a 90). "Pode encerrar" →
+`discord_encerrar_liberacao`. Continuam pedindo botão: apagar, `@everyone`, comandos no servidor, cargos Mod, Admin e
+dos bots, e dar "ver" para todos num canal. Se o botão aparecer durante a liberação, diga qual dessas é a causa.
 
 Não existe ferramenta para banir, expulsar ou silenciar membro. Se o Hil pedir, diga que isso é manual no Discord.
 

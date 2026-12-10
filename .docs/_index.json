@@ -5,7 +5,7 @@
  "docs_dir": ".docs",
  "budgets": {"index_bytes": 4096, "doc_bytes": 12288, "section_bytes": 6144},
  "count": 15,
- "tokens_total": 11805,
+ "tokens_total": 11879,
  "tags": {
   "comandos": ["reserva-em-dia-bots.comandos"],
   "discord": ["reserva-em-dia-bots.comandos", "reserva-em-dia-bots.licoes-discord", "reserva-em-dia-bots.prepo-respostas"],
@@ -301,12 +301,12 @@
    "parent": "reserva-em-dia-bots",
    "children": [],
    "updated": "2026-12-08",
-   "bytes": 2674,
-   "tokens": 764,
+   "bytes": 2933,
+   "tokens": 838,
    "sections": [
     {"anchor": "contexto", "title": "Contexto", "level": 2, "tokens": 68, "summary": "A MALICE já roda no z-server-01 (Hermes, container malice-hermes). Aqui ela ganha o Discord, com a mesma"},
     {"anchor": "quem-usa", "title": "Quem usa", "level": 2, "tokens": 53, "summary": "Só o ID de usuário do Hil, em DM ou num canal privado definido na configuração."},
-    {"anchor": "o-que-faz", "title": "O que faz", "level": 2, "tokens": 153, "summary": "RF Requisito"},
+    {"anchor": "o-que-faz", "title": "O que faz", "level": 2, "tokens": 227, "summary": "RF Requisito"},
     {"anchor": "confirmação-para-o-servidor", "title": "Confirmação para o servidor", "level": 2, "tokens": 151, "summary": "Duas faixas, decisão do Hil:"},
     {
      "anchor": "treinamento-e-operação",

@@ -53,6 +53,19 @@ def _bits(names) -> int:
     return total
 
 
+STAFF = {"admin", "mod", "reservo", "prepo", "malice"}
+# administrar, expulsar, banir, gerir canais, servidor, mensagens, apelidos, cargos, webhooks, membros em espera
+POWERS = sum(1 << bit for bit in (1, 2, 3, 4, 5, 13, 27, 28, 29, 40))
+
+
+def protected_role(role_id: str, *, rest=http, guild=None) -> bool:
+    """Cargo de equipe, de bot ou com poder de gestão. Cargo desconhecido conta como protegido."""
+    roles = rest("GET", f"/guilds/{_id(guild or os.environ.get('DISCORD_GUILD_ID'))}/roles")
+    role = next((r for r in roles if r["id"] == role_id), None)
+    return (role is None or bool(role.get("managed")) or role["name"].lower() in STAFF
+            or bool(int(role.get("permissions") or 0) & POWERS))
+
+
 class Tools:
     def __init__(self, *, rest=http, guild=None, context=None):
         from . import gate
@@ -63,6 +76,19 @@ class Tools:
         if self.context.platform() != "discord" or self.context.user() not in self.context.allowed():
             raise PermissionError("estas ferramentas só funcionam numa conversa do Discord com o Hil")
         return _id(self._guild or os.environ.get("DISCORD_GUILD_ID"))
+
+    def liberar(self, a):
+        """Só chega aqui depois do botão: a trava pede aprovação para esta ferramenta."""
+        from . import gate
+        self._server()
+        minutes = gate.minutes_of(a.get("minutos"))
+        self.context.window.open(minutes)
+        return {"liberado": True, "minutos": minutes}
+
+    def encerrar_liberacao(self, a):
+        self._server()
+        self.context.window.close()
+        return {"liberado": False}
 
     def estrutura(self, a):
         guild = self._server()
@@ -157,6 +183,9 @@ class Tools:
 S = {"type": "string"}
 LIST = {"type": "array", "items": {"type": "string", "enum": list(PERMISSIONS)}}
 SPECS = {
+    "liberar": ("Quando o Hil pedir para liberar ações por um tempo: por 1 a 90 minutos, dar e tirar cargo e mudar "
+                "permissão de canal deixam de pedir botão. Pede aprovação.", {"minutos": {"type": "integer"}}, ["minutos"]),
+    "encerrar_liberacao": ("Encerra já a liberação por tempo.", {}, []),
     "estrutura": ("Lista categorias, canais e cargos do servidor com os IDs.", {}, []),
     "achar_membro": ("Acha um membro pelo nome (o do @, apelido ou usuário) e devolve o ID e os cargos. Use antes "
                      "de dar ou tirar cargo; nunca peça o ID ao Hil sem tentar aqui.", {"nome": S}, ["nome"]),

@@ -18,7 +18,7 @@ def _handler(tools, name):
 
 
 def register(ctx) -> None:
-    context = gate.hermes_context()
+    context = gate.hermes_context(protected=admin.protected_role)
     ctx.register_hook("pre_tool_call", lambda tool_name="", args=None, **_: gate.decide(tool_name, args or {}, context))
     tools = admin.Tools(context=context)
     for name, (description, properties, required) in admin.SPECS.items():

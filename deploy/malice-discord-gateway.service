@@ -1,0 +1,19 @@
+[Unit]
+Description=MALICE: gateway do Hermes (Discord) dentro do container malice-hermes
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=simple
+# espera o container estar de pé (o vigia do CUBU pode reiniciá-lo a qualquer momento)
+ExecStartPre=/bin/sh -c 'until [ "$(docker inspect -f {{.State.Running}} malice-hermes 2>/dev/null)" = true ]; do sleep 5; done'
+ExecStart=/usr/bin/docker exec -u hermes -e HERMES_HOME=/opt/data -e PYTHONPATH=/opt/hermes malice-hermes /opt/hermes/.venv/bin/hermes gateway run --quiet
+# o `docker exec` não repassa o sinal ao processo de dentro: o stop manda o término por conta própria
+ExecStop=/bin/sh -c 'docker exec malice-hermes pkill -TERM -f "hermes.* gateway run" || true'
+Restart=always
+RestartSec=20
+TimeoutStartSec=600
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

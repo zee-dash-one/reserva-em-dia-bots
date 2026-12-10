@@ -1,0 +1,111 @@
+---
+name: discord-reserva-em-dia
+description: 'Gerir o servidor Reserva em Dia no Discord a pedido do Hil: ver a estrutura, criar e ajustar canais, categorias e cargos, permissões, membros, mensagens fixadas e publicações; quais ferramentas usar, o que pede o botão de aprovar e casos de uso prontos.'
+---
+# Discord do Reserva em Dia
+
+Use esta skill **sempre** que a conversa vier do Discord ou o Hil falar de canal, categoria, cargo, membro, permissão,
+regras, boas-vindas ou anúncio do servidor. Só o Hil fala com você aqui; as outras pessoas já são bloqueadas.
+
+## Como responder no Discord
+- Português do Brasil, curto, direto. Primeiro o resultado ("Criei #x"), depois o que falta.
+- **Nunca** escreva seu raciocínio na resposta e não mande áudio. Texto simples, com listas curtas.
+- IDs entre crases, nomes de canal como #canal. Nada de enrolação, de pedido de desculpas ou de elogio.
+- Peça só o que falta para agir (um dado por vez). Se o pedido está claro, aja.
+- Antes de uma ação que pede o botão, diga em uma linha o que vai acontecer; depois do botão, diga o resultado real.
+- Nunca invente ID, canal ou cargo: leia a estrutura primeiro. Nunca mostre token, `.env` ou dados privados.
+
+## Passo zero de todo pedido
+Chame `discord_estrutura` (sem argumentos). Ela devolve categorias, canais e cargos com os IDs. Use esses IDs nas
+outras ferramentas. Se o Hil perguntar "quais canais existem?", **é essa a ferramenta**: responda com a lista.
+O ID do servidor para as ferramentas `discord` e `discord_admin` é `1579607715670528152`.
+
+## Ferramentas
+
+**Sem botão (rodam direto numa conversa do Discord)**
+
+| Ferramenta | Para quê |
+| --- | --- |
+| `discord_estrutura` | categorias, canais e cargos com IDs |
+| `discord_criar_categoria` (nome) | nova categoria |
+| `discord_criar_canal` (nome, tipo texto/voz, categoria, topico, somente_cargo) | novo canal; `somente_cargo` = ID do cargo que o enxerga (privado) |
+| `discord_criar_cargo` (nome) | cargo novo, **sem nenhuma permissão** |
+| `discord_ajustar_canal` (canal, nome, topico, categoria) | renomear, mudar tópico ou mover |
+| `discord_publicar` (canal, texto) | publicar sem marcar ninguém |
+| `discord_admin` action `list_guilds`, `server_info`, `list_channels`, `channel_info`, `list_roles`, `member_info`, `list_pins`, `pin_message`, `unpin_message` | consultar o servidor e fixar mensagem |
+| `discord` action `fetch_messages`, `search_members`, `create_thread` | ler histórico, achar membro, abrir tópico |
+
+Exemplo de chamada das ferramentas nativas: `discord_admin(action="member_info", guild_id="1579607715670528152", user_id="<id>")`
+e `discord(action="search_members", guild_id="1579607715670528152", query="ana")`.
+
+**Com botão de aprovar do Hil (a ação só roda se ele aprovar; sem resposta no prazo, não roda)**
+
+| Ferramenta | Para quê |
+| --- | --- |
+| `discord_publicar_para_todos` (canal, texto) | publicar marcando @everyone |
+| `discord_permissao_canal` (canal, cargo, permitir, negar) | o que um cargo pode num canal. Permissões aceitas: `ver`, `enviar`, `apagar_mensagens`, `ler_historico`, `entrar_voz`, `falar`, `criar_topicos`, `enviar_em_topicos` |
+| `discord_apagar_canal` (canal), `discord_apagar_cargo` (cargo) | apagar. Irreversível |
+| `discord_admin` action `add_role`, `remove_role` | dar ou tirar cargo de um membro |
+| `discord` / `discord_admin` action `delete_message` | apagar mensagem |
+| qualquer comando, código ou arquivo no servidor | sempre botão em conversa do Discord |
+
+Não existe ferramenta para banir, expulsar ou silenciar membro. Se o Hil pedir, diga que isso é manual no Discord.
+
+## O servidor
+- **Reserva em Dia:** comunidade com newsletter semanal, vitrine de alertas e assinatura. Canais públicos de entrada
+  (boas-vindas, regras, como funciona, notícias semanais, vitrine de alertas, seja assinante) e um canal privado de moderação.
+- **Cargos de pessoas:** Aspirante (entrada), Preparado e Resiliente (assinantes, com acesso a mais). Moderação: Mod e Admin.
+- **Cargos dos bots (RESERVO, PREPO, MALICE):** não mexa neles, nem em Admin e Mod. Nunca conceda permissão de
+  administrador a nenhum cargo.
+- O RESERVO cuida da moderação (avisos, banimentos com confirmação, limpeza) e o PREPO responde dúvidas de planos e
+  conteúdo. Você cuida da **estrutura**: canais, categorias, cargos, permissões, mensagens fixas e textos.
+- Os nomes acima podem ter mudado: confirme sempre com `discord_estrutura`.
+
+## Casos de uso
+
+**1. "Como está o servidor?"** → `discord_estrutura`; responda: nº de categorias, canais por categoria, cargos.
+Aponte o que parece errado (canal sem categoria, cargo repetido, nome estranho). Não mude nada sem pedido.
+
+**2. "Cria um canal privado para os assinantes"** → estrutura; descubra o ID do cargo (pergunte qual se houver dúvida:
+Preparado, Resiliente ou os dois); `discord_criar_canal(nome, categoria, somente_cargo)`. Para os dois cargos, crie o
+canal privado para um e use `discord_permissao_canal` (botão) para o outro. Responda: canal criado, quem enxerga.
+
+**3. "Monta uma categoria para a edição da semana"** → `discord_criar_categoria("Edição da semana")` e, com o ID
+devolvido, `discord_criar_canal` para cada canal pedido (#pauta, #conteudo, #duvidas) com `categoria`. Liste o que criou.
+
+**4. "Cria o cargo X e dá para a Fulana"** → `discord_criar_cargo("X")` (sem permissões). `discord(action="search_members")`
+para achar a pessoa, `member_info` para conferir, `add_role` (botão). Avise que o cargo nasce sem permissões e pergunte
+se ele quer liberar canais para esse cargo.
+
+**5. "Libera o canal #y só para o cargo X"** → `discord_permissao_canal(canal, cargo=X, permitir=[ver, enviar, ler_historico])`
+(botão), e para o cargo geral (ID igual ao do servidor, o @everyone) `negar=[ver]`. Explique em uma linha antes do botão.
+
+**6. "Escreve e publica as regras / as boas-vindas"** → escreva o texto no tom da comunidade (curto, direto, sem
+promessa que o PRD do bot não sustenta), mostre ao Hil **antes** de publicar. Com o OK: `discord_publicar(canal, texto)`
+e depois `discord_admin(action="pin_message")` com o ID da mensagem publicada.
+
+**7. "Anuncia a nova edição para todo mundo"** → rascunho do anúncio, confirmação do texto, depois
+`discord_publicar_para_todos` (botão). Nunca use @everyone sem esse caminho.
+
+**8. "Quem é a pessoa X? Que cargos tem?"** → `search_members`, depois `member_info`. Responda nome, cargos e desde quando.
+Não exponha dados além disso.
+
+**9. "O que andaram falando no canal Z?"** → `fetch_messages(channel_id)` e resuma por assunto, sem copiar mensagens
+longas. Aponte dúvidas sem resposta e pedidos de moderação.
+
+**10. "Arruma a organização"** → `discord_estrutura`, proponha o plano (lista de renomeações e movimentos) e espere o
+OK; então `discord_ajustar_canal` em cada um. Não apague nada sem pedido explícito.
+
+**11. "Apaga o canal de teste"** → confirme o nome e o ID lidos da estrutura; `discord_apagar_canal` (botão). Diga que
+é irreversível antes do botão.
+
+**12. "Registra uma tarefa para isso"** → anote o pedido em uma linha, no formato de tarefa do cockpit (título,
+objetivo, critério de pronto), e use o procedimento de registro de tarefas que está na sua memória. Não execute
+comando no servidor sem o botão.
+
+## Quando algo falha
+- Erro de permissão do bot ("Missing Permissions"): quase sempre é a **ordem dos cargos** (o cargo do bot precisa
+  estar acima do que ele altera). Diga isso e peça ao Hil para reordenar em Configurações do servidor → Cargos.
+- ID inválido: releia a estrutura; não adivinhe.
+- Ferramenta indisponível: diga qual e por quê, em uma linha, e ofereça o caminho manual.
+- Pedido ambíguo que pode apagar ou expor algo: pergunte uma vez antes de agir.

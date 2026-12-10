@@ -4,6 +4,8 @@
 #   sudo deploy/malice.sh --reiniciar  faz o mesmo e reinicia o container dela (só com o "sim" do Hil)
 #   sudo deploy/malice.sh --conferir   só confere a trava (rodar depois de atualizar a imagem dela)
 #   sudo deploy/malice.sh --desligar   remove o Discord (reinicie depois)
+#   sudo deploy/malice.sh --treinar    instala a skill e o texto de Discord no cérebro dela (não reinicia nada)
+#   sudo deploy/malice.sh --servico    instala e liga o serviço do gateway no host (mantém o Discord online)
 set -euo pipefail
 [ "$(id -u)" = 0 ] || { echo "rode com sudo" >&2; exit 1; }
 box="${MALICE_CONTAINER:-malice-hermes}"
@@ -13,11 +15,36 @@ here="$(cd "$(dirname "$0")" && pwd)"
 hermes=/opt/hermes/.venv/bin/hermes
 inside() { docker exec -i -u hermes -w /opt/hermes -e HERMES_HOME="$home" -e PYTHONPATH=/opt/hermes "$box" "$@"; }
 
+# cérebro dela: a skill de Discord e um bloco no SOUL.md (entre marcadores, regravado sem duplicar)
+treinar() {
+  tar -C "$here/../malice/skills" --exclude=__pycache__ -cf - discord-reserva-em-dia |
+    inside sh -c 'mkdir -p "$HERMES_HOME/skills" && rm -rf "$HERMES_HOME/skills/discord-reserva-em-dia" && tar -C "$HERMES_HOME/skills" -xf -'
+  inside /opt/hermes/.venv/bin/python - "$(cat "$here/../malice/soul-discord.md")" <<'PY'
+import os, re, sys
+path = os.path.join(os.environ["HERMES_HOME"], "SOUL.md")
+text = open(path, encoding="utf-8").read() if os.path.exists(path) else ""
+block = "<!-- reserva-discord:inicio -->\n" + sys.argv[1].strip() + "\n<!-- reserva-discord:fim -->\n"
+text = re.sub(r"\n*<!-- reserva-discord:inicio -->.*?<!-- reserva-discord:fim -->\n?", "\n", text, flags=re.S).rstrip() + "\n\n" + block
+open(path, "w", encoding="utf-8").write(text)
+PY
+  echo "Skill e texto de Discord instalados no cérebro dela."
+}
+
+# serviço do host: o gateway (que mantém o Discord conectado) não sobe sozinho com o container
+servico() {
+  install -m 644 "$here/malice-discord-gateway.service" /etc/systemd/system/malice-discord-gateway.service
+  systemctl daemon-reload
+  systemctl enable --now malice-discord-gateway.service
+  echo "Serviço malice-discord-gateway ligado: systemctl status malice-discord-gateway"
+}
+
 conferir() { inside /opt/hermes/.venv/bin/python - < "$here/malice_conferir.py"; }
 sem_discord() { inside sh -c 'f="$HERMES_HOME/.env"; [ -f "$f" ] || exit 0; grep -v "^DISCORD_" "$f" > "$f.novo" || true; chmod 600 "$f.novo"; mv "$f.novo" "$f"'; }
 
 case "${1:-}" in
   --conferir) conferir; exit ;;
+  --treinar) treinar; exit ;;
+  --servico) servico; exit ;;
   --desligar) sem_discord; echo "Discord removido. Reinicie: docker restart $box"; exit ;;
   ""|--reiniciar) ;;
   *) echo "opção desconhecida" >&2; exit 1 ;;
@@ -35,6 +62,7 @@ tar -C "$here/../malice" --exclude=__pycache__ -cf - reserva_discord |
   inside sh -c 'mkdir -p "$HERMES_HOME/plugins" && rm -rf "$HERMES_HOME/plugins/reserva_discord" && tar -C "$HERMES_HOME/plugins" -xf -'
 inside "$hermes" plugins enable reserva_discord </dev/null
 conferir
+treinar
 
 # o token vai pela entrada padrão, nunca como argumento de comando
 sem_discord

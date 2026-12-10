@@ -84,6 +84,27 @@ ligar nada. Depois de atualizar a imagem da MALICE, rode `sudo deploy/malice.sh 
 `--desligar` até corrigir, porque sem a trava o Discord ficaria sem confirmação. Ative a verificação em duas
 etapas na sua conta do Discord.
 
+**O gateway não sobe sozinho com o container.** É ele que mantém o Discord conectado, e o container só o
+inicia sob demanda. Por isso existe o serviço do host:
+
+```bash
+sudo deploy/malice.sh --servico    # instala e liga malice-discord-gateway.service
+systemctl status malice-discord-gateway
+```
+
+O serviço espera o container, sobe o gateway e o religa sozinho se cair. O vigia do CUBU (`cubu-chat-heal`)
+reinicia o container quando o chat responde 502 duas vezes seguidas; o serviço volta com ele.
+
+**Treinamento dela no Discord:** a skill `discord-reserva-em-dia` (ferramentas, o que pede o botão e 12 casos
+de uso) e um bloco curto no `SOUL.md`. Para reinstalar depois de mudar o texto, sem reiniciar nada:
+
+```bash
+sudo deploy/malice.sh --treinar
+```
+
+No `config.yaml` dela, `display.show_reasoning` e `voice.auto_tts` ficam **desligados**: ligados, ela manda o
+"Reasoning" e áudio no Discord.
+
 Depois do reinício, confira se o Discord conectou:
 
 ```bash

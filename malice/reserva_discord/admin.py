@@ -6,6 +6,7 @@ import json
 import os
 import re
 import urllib.error
+import urllib.parse
 import urllib.request
 
 API = "https://discord.com/api/v10"
@@ -75,6 +76,14 @@ class Tools:
                 "cargos": [{"id": r["id"], "nome": r["name"]} for r in roles],
                 "aviso": "Só vem o que você enxerga: canal privado sem o seu cargo não aparece, mas pode existir."}
 
+    def achar_membro(self, a):
+        guild = self._server()
+        nome = _text(a.get("nome"), 100).lstrip("@")
+        found = self.rest("GET", f"/guilds/{guild}/members/search?query={urllib.parse.quote(nome)}&limit=10")
+        return {"membros": [{"id": m["user"]["id"], "usuario": m["user"]["username"],
+                             "nome": m.get("nick") or m["user"].get("global_name") or m["user"]["username"],
+                             "cargos": m.get("roles", [])} for m in found]}
+
     def criar_categoria(self, a):
         guild = self._server()
         return self.rest("POST", f"/guilds/{guild}/channels", {"name": _text(a.get("nome"), 100), "type": CATEGORY})
@@ -143,6 +152,8 @@ S = {"type": "string"}
 LIST = {"type": "array", "items": {"type": "string", "enum": list(PERMISSIONS)}}
 SPECS = {
     "estrutura": ("Lista categorias, canais e cargos do servidor com os IDs.", {}, []),
+    "achar_membro": ("Acha um membro pelo nome (o do @, apelido ou usuário) e devolve o ID e os cargos. Use antes "
+                     "de dar ou tirar cargo; nunca peça o ID ao Hil sem tentar aqui.", {"nome": S}, ["nome"]),
     "criar_categoria": ("Cria uma categoria.", {"nome": S}, ["nome"]),
     "criar_canal": ("Cria um canal. somente_cargo (ID) deixa o canal privado para esse cargo.",
                     {"nome": S, "tipo": {"type": "string", "enum": ["texto", "voz"]}, "categoria": S, "topico": S,

@@ -94,6 +94,17 @@ def test_structure_groups_channels_under_categories():
     assert "não aparece" in out["aviso"]
 
 
+def test_member_is_found_by_the_name_shown_in_the_mention():
+    t, rest = tools()
+    rest_calls = []
+    t.rest = lambda method, path, body=None: rest_calls.append(path) or [
+        {"user": {"id": "55", "username": "kurybr", "global_name": "Jorge Soares"}, "nick": None, "roles": ["1"]}]
+    out = t.achar_membro({"nome": "@Jorge Soares"})
+    assert out == {"membros": [{"id": "55", "usuario": "kurybr", "nome": "Jorge Soares", "cargos": ["1"]}]}
+    assert rest_calls == ["/guilds/5/members/search?query=Jorge%20Soares&limit=10"]
+    assert gate.decide("discord_achar_membro", {"nome": "x"}, ctx()) is None
+
+
 def test_creating_is_restricted_by_default():
     t, rest = tools()
     t.criar_cargo({"nome": "Membro"})
@@ -146,7 +157,7 @@ def test_register_adds_the_hook_and_tools_that_answer_in_json():
             added[kw["name"]] = kw
     register(Plugin())
     assert set(hooks) == {"pre_tool_call"}
-    assert set(added) == {f"discord_{n}" for n in ("estrutura", "criar_categoria", "criar_canal", "criar_cargo",
+    assert set(added) == {f"discord_{n}" for n in ("estrutura", "achar_membro", "criar_categoria", "criar_canal", "criar_cargo",
                           "ajustar_canal", "publicar", "publicar_para_todos", "permissao_canal", "apagar_canal",
                           "apagar_cargo")}
     assert all(set(v["schema"]) >= {"name", "description", "parameters"} for v in added.values())

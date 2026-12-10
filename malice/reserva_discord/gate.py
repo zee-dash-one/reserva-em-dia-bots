@@ -11,7 +11,7 @@ from typing import Callable, Optional
 
 # sem aprovação: não alteram nada fora da conversa, ou só criam no Discord (PRD M-01, M-02)
 DIRECT = frozenset({"clarify", "todo_list", "session_search", "web_search", "web_extract", "skill_view", "skills_list",
-                    "react_to_message", "discord_estrutura", "discord_criar_categoria", "discord_criar_canal",
+                    "react_to_message", "discord_estrutura", "discord_achar_membro", "discord_criar_categoria", "discord_criar_canal",
                     "discord_criar_cargo", "discord_ajustar_canal", "discord_publicar"})
 DIRECT_ACTIONS = {
     "discord": frozenset({"fetch_messages", "search_members", "create_thread"}),

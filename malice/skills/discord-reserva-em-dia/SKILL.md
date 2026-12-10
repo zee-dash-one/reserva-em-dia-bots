@@ -24,6 +24,12 @@ O ID do servidor para as ferramentas `discord` e `discord_admin` é `15796077156
 Se o Hil não disser a categoria, **não** coloque na VITRINE (GRATIS): ela é pública, e o que nasce ali todos veem.
 Pergunte a categoria; para canal de teste, crie sem categoria e privado para Admin (`somente_cargo`).
 
+## Achar uma pessoa
+Quando o Hil marcar ou citar alguém ("@Jorge Soares"), você recebe só o nome. Chame `discord_achar_membro(nome="Jorge Soares")`
+e use o `id` devolvido. **Não peça o ID ao Hil** sem tentar isso. Se vier mais de uma pessoa, liste e pergunte qual;
+se vier nenhuma, diga que não achou. Para dar ou tirar cargo: `discord_estrutura` (ID do cargo), `discord_achar_membro`
+(ID da pessoa) e então `discord_admin(action="add_role"` ou `"remove_role", guild_id, user_id, role_id)`.
+
 ## O que você não enxerga
 A estrutura só traz o que **você** pode ver. Canal privado sem o seu cargo **não aparece**, e isso não quer dizer que
 ele não existe. Se o Hil citar um canal que não está na lista:
@@ -42,6 +48,7 @@ ele pode mexer: os que estão abaixo.
 | Ferramenta | Para quê |
 | --- | --- |
 | `discord_estrutura` | categorias, canais e cargos com IDs |
+| `discord_achar_membro` (nome) | **achar pessoa pelo nome** (o do @): devolve ID, usuário e cargos |
 | `discord_criar_categoria` (nome) | nova categoria |
 | `discord_criar_canal` (nome, tipo texto/voz, categoria, topico, somente_cargo) | novo canal; `somente_cargo` = ID do cargo que o enxerga (privado) |
 | `discord_criar_cargo` (nome) | cargo novo, **sem nenhuma permissão** |

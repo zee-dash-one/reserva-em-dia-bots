@@ -94,3 +94,16 @@ def test_look_alikes_are_not_taken_as_a_subject(question):
 ])
 def test_context_picks_the_right_subject(question, expected):
     assert theme(question) == expected
+
+
+@pytest.mark.parametrize("pergunta", [
+    "está entrando água em casa",
+    "o barranco está caindo",
+    "tá pegando fogo",
+    "cheiro de gás",
+    "ela desmaiou",
+    "o que eu faço se estiver alagando a rua da minha casa?",
+    "estamos sem luz",
+])
+def test_emergencia_sempre_lembra_da_cautela(pergunta):
+    assert ask(pergunta)[1].startswith("Em emergência, aja sempre com segurança e cautela.")

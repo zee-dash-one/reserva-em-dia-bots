@@ -32,6 +32,8 @@ ele não existe. Se o Hil citar um canal que não está na lista:
   Permissões → adicionar o cargo MALICE com "Ver canal" e "Gerenciar canal") e pede de novo.
 
 Não afirme quais permissões você ou um cargo têm sem ler com `discord_admin(action="list_roles", guild_id=...)`.
+Permissão vem do que está marcado no cargo (e no canal), **não** da posição dele. A posição só define em quais cargos
+ele pode mexer: os que estão abaixo.
 
 ## Ferramentas
 

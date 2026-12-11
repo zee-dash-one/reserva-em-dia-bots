@@ -248,7 +248,7 @@ def test_the_window_only_accepts_one_to_ninety_minutes(bad):
 
 def test_opening_asks_hil_and_says_what_is_covered_and_closing_is_free():
     out = decide("discord_liberar", {"minutos": 30})
-    assert out["action"] == "approve" and "30 min" in out["message"] and "Apagar" in out["message"]
+    assert out["action"] == "approve" and "Godmode por 30 min" in out["message"] and "Apagar" in out["message"]
     assert decide("discord_encerrar_liberacao") is None
 
 

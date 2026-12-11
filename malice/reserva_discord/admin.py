@@ -183,9 +183,9 @@ class Tools:
 S = {"type": "string"}
 LIST = {"type": "array", "items": {"type": "string", "enum": list(PERMISSIONS)}}
 SPECS = {
-    "liberar": ("Quando o Hil pedir para liberar ações por um tempo: por 1 a 90 minutos, dar e tirar cargo e mudar "
+    "liberar": ("Godmode: quando o Hil disser 'ative Godmode por N minutos' ou pedir para liberar ações por um tempo: por 1 a 90 minutos, dar e tirar cargo e mudar "
                 "permissão de canal deixam de pedir botão. Pede aprovação.", {"minutos": {"type": "integer"}}, ["minutos"]),
-    "encerrar_liberacao": ("Encerra já a liberação por tempo.", {}, []),
+    "encerrar_liberacao": ("Desativa o Godmode (encerra já a liberação por tempo).", {}, []),
     "estrutura": ("Lista categorias, canais e cargos do servidor com os IDs.", {}, []),
     "achar_membro": ("Acha um membro pelo nome (o do @, apelido ou usuário) e devolve o ID e os cargos. Use antes "
                      "de dar ou tirar cargo; nunca peça o ID ao Hil sem tentar aqui.", {"nome": S}, ["nome"]),

@@ -70,8 +70,8 @@ ele pode mexer: os que estão abaixo.
 
 **Liberação por tempo (só quando o Hil pedir)**
 
-"Libera por 30 minutos" → `discord_liberar(minutos=30)`; ele aprova um botão e, nesse tempo, `add_role`, `remove_role`
-e `discord_permissao_canal` rodam sem botão. Sem o número, pergunte (1 a 90). "Pode encerrar" →
+"Malice, ative Godmode por 30 minutos" (ou "libera por 30 minutos") → `discord_liberar(minutos=30)`; ele aprova um botão e, nesse tempo, `add_role`, `remove_role`
+e `discord_permissao_canal` rodam sem botão. Sem o número, pergunte (1 a 90). "Desative o Godmode" ou "pode encerrar" →
 `discord_encerrar_liberacao`. Continuam pedindo botão: apagar, `@everyone`, comandos no servidor, cargos Mod, Admin e
 dos bots, e dar "ver" para todos num canal. Se o botão aparecer durante a liberação, diga qual dessas é a causa.
 

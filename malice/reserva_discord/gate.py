@@ -126,7 +126,7 @@ def decide(tool: str, args: dict, context: Context) -> Optional[dict]:
             except ValueError as exc:
                 return _block(str(exc))
             return {"action": "approve", "rule_key": key, "message":
-                    f"Liberar por {minutes} min, sem botão: dar e tirar cargo e mudar permissão de canal (menos Mod, "
+                    f"Godmode por {minutes} min. Sem botão: dar e tirar cargo e mudar permissão de canal (menos Mod, "
                     "Admin e bots). Apagar, @everyone e comandos no servidor continuam pedindo."}
         if context.window.active() and _reversible(tool, args, context):
             return None
